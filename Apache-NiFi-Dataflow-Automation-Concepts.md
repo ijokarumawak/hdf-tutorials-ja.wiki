@@ -51,6 +51,19 @@ Add Processorsウィンドウを見てみましょう。目的のプロセッサ
 
 ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab-concepts-nifi/add_processor_window.png)
 
+### 3.3 Configure Processorダイアログ概要
+
+データフローに各プロセッサを追加した後は、それらを適切に設定する必要があります。
+データフローマネージャは4つの設定タブを利用して、プロセッサごとの振る舞いを制御し、どのようにデータを処理すべきか指示します。
+これらのタブを少し見てみましょう。
+**Settings**タブはユーザがプロセッサの名前を変更したり、リレーションシップや、その他のパラメータを設定できます。
+**Scheduling**タブはプロセッサの実行スケジュール方法に関連します。
+**Properties**タブはプロセッサ固有の振る舞いに関連します。
+**Comments**タブでは、DFMがプロセッサの利用用途に関する有益な情報を記述できます。
+チュートリアルの実行中、プロパティや関連する値の変更に多くの時間を費やすことになります。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab-concepts-nifi/putfile_logs_nifi_iot.png)
+
 ## 4. NiFiの主要コンセプト
 
 
