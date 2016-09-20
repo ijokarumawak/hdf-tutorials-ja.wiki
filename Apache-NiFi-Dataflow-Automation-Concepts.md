@@ -64,6 +64,17 @@ Add Processorsウィンドウを見てみましょう。目的のプロセッサ
 
 ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab-concepts-nifi/putfile_logs_nifi_iot.png)
 
+## 3.4 Configure Processor Propertiesタブ
+
+これからチュートリアルでよく使うことになるPropertiesタブを詳しく見てみましょう。
+特定のプロパティが何をするのかをより詳しく知るには、プロパティ名の隣にある**ヘルプシンボル**![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/question_mark_symbol_properties_config_iot.png)上にマウスをホバリングすると、プロパティの詳細情報、設定値と履歴が確認できます。
+いくつかのプロセッサでは、DFMが新規のプロパティを追加することができます。
+チュートリアルでは、**UpdateAttribute**で、ユーザ定義プロパティをプロセッサに追加します。
+カスタムのユーザ定義プロパティを作成して、このプロセッサを通過する各フローファイルにユニークなファイル名を付与します。
+以下の画像にプロセッサプロパティタブを示します:
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab-concepts-nifi/updateAttribute_config_property_tab_window.png)
+
 ## 4. NiFiの主要コンセプト
 
 
