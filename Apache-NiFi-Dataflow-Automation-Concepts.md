@@ -75,6 +75,15 @@ Add Processorsウィンドウを見てみましょう。目的のプロセッサ
 
 ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab-concepts-nifi/updateAttribute_config_property_tab_window.png)
 
+3.5 コネクション & リレーションシップ
+
+各プロセッサを設定した後は、それらを他のコンポーネントと[結合](http://docs.hortonworks.com/HDPDocuments/HDF1/HDF-1.2.0.1/bk_UserGuide/content/Connecting_Components.html)する必要があります。
+コネクションはプロセッサ(またはコンポーネント)間のつながりであり、少なくとも１つのリレーションシップを保持します。
+ユーザがリレーションシップを選択し、実行結果にもとづき、データのルーティング先が決まります。
+プロセッサは0以上の自動終了リレーションシップを持つこともできます。
+フローファイルの処理結果が自動終了リレーションシップと一致する場合、そのフローファイルはフローから削除されます。
+例えば、もし**EvaluateXPath**のunmatchedリレーションシップがAuto Terminateとなっていて、実行結果が
+
 ## 4. NiFiの主要コンセプト
 
 
