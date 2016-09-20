@@ -71,9 +71,102 @@ Hortonworks Sandbox上にHDFをインストールする場合、次の表を確�
 
 > 注: **Host Name**の値はVMware、Azure Sandboxではユニークになります。VMwareとVirtualBoxの場合、**Host Name**はWelcome screenに表示されます。Azureでは、**Host Name**はSandbox Dashboardの**Public IP Address**に表示されます。Azureユーザは、Azure上にSandboxをデプロイする際に、ターミナル**username**と**password**を作成しているはずです。VMwareとVirtualBoxユーザは、初回ログイン時にターミナルパスワードを変更します。
 
+Sandbox VMを初めて利用する場合、デフォルトの'hadoop'パスワードの変更を求められるでしょう。以下のコマンドを実行し、より安全なパスワードを設定しましょう:
+
+```
+ssh -p 2222 root@localhost
+root@localhost's password:
+You are required to change your password immediately (root enforced)
+Last login: Wed Jun 15 19:47:44 2016 from 10.0.2.2
+Changing password for root.
+(current) UNIX password:
+New password:
+Retype new password:
+[root@sandbox ~]#
+```
+
 ### 1.2 ローカルマシン上にHDF 2.0のインストールを計画する
+
+ローカルマシン上にNiFiのインストールを行う場合、このセクションを参照してください。
+マシンがシステム要件に適合していることを確認したら、Step 3に進みましょう。
+
+お使いのシステムはHDFのインストール要件に適合していますか?
+
+HDFのサポート対象のOS:
+
+- Linux Red Hat/Cent OS 6 or 7) 64-bit
+- Ubuntu 12.04 or 14.04 64-bit
+- Debian 6 or 7
+- SUSE Enterprise 11-SP3
+- MAC OS X
+- Windows OS
+
+サポート対象のブラウザ:
+
+- Mozilla Firefox latest
+- Google Chrome latest
+- MS Edge
+- Safari 8
+
+サポート対象のJDKS:
+
+- Open JDK7 or JDK8
+- Oracle JDK 7 or JDK 8
+
+HDFと互換性のあるサポート対象のHDPバージョン:
+
+HDP 2.3.x
+HDP 2.4.x
+HDP 2.5.x
+
+HDFには2つのバージョンがあります。
+
+バージョン1はNiFiのみ。
+
+ - Hortonworks HDFダウンロードページで、バージョン1が利用可能です。
+
+バージョン2はNiFi、Kafka、Storm、Zookeeperを含む。
+
+- このバージョンはHortonworks Documentationから利用可能です。
+
 ### Step 2: NiFiをダウンロードし、Sandbox上にインストールする (Option 1)
+
+このチュートリアルではHortonworks Sandbox 2.4を利用します。
+
+SandobxにはHDFがプリインストールされていないので、HDFをHortonworks Sandbox VirtualBox image上にインストールします。
+
+以下の手順でNiFiをインストールしましょう:
+
+1. **ローカルマシン**でターミナルウィンドウ(Mac、Linux)またはgit bash(Windows)を開きます。**install-nifi.sh**をGithubリポジトリからダウンロードします。以下のコマンドをコピー&ペーストしましょう:
+
+```
+cd
+curl -o install-nifi.sh https://raw.githubusercontent.com/hortonworks/tutorials/hdp/assets/realtime-event-                processing/install-nifi.sh
+chmod +x ./install-nifi.sh
+```
+
+- 2. ブラウザを開きます。[HDF Downloads Page](http://hortonworks.com/downloads/)からNiFiをダウンロードします。２つのパッケージが選択できます: ひとつはLinux向けのHDF TAR.GZファイルで、もうひとつはよりWindows向けのZIPファイルです。Macはどちらでも構いません。チュートリアルでは、最新のHDF TAR.GZをダウンロードします:
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab0-download-install-start-nifi/download-hdf-learn-ropes-nifi.png)
+
+- 3. install-nifi.shスクリプトを実行します。以下はinstall-nifi.shコマンドの実行方法です:
+
+install-nifi.sh {location-of-HDF-download} {sandbox-host} {ssh-port} {hdf-version}
+
+> 注: VMwareとAzureでは、sandbox-hostがSandbox起動後のWelcome screenで表示されます。Table 1に記載のssh-portを利用します。hdf-versionはダウンロードしたtar.gzファイル名内の数値です、例えば、太字で示される数値ですHDF-*1.2.0.1-1*.tar.gz。
+
+HDF TAR.GZファイルのパス、Sandboxホスト名、sshポート番号、HDFバージョンを指定すると、コマンドは以下のようになります:
+
+```
+./install-nifi.sh ~/Downloads/HDF-1.2.0.1-1.tar.gz localhost 2222 1.2.0.1-1
+```
+
+このスクリプトは自動でNiFiを仮想マシンにインストールします。正常に完了すると、NiFiはHortonworks Sandboxに転送され、`~`フォルダに配置されます。
+
 ### Step 3: NiFiをダウンロードし、ローカルマシン上にインストールする (Option 2)
+
+
+
 ### Step 4: Sandbox上でNiFiを起動する
 ### 4.1 VirtualBox GUIからポートをフォワードする
 ### 4.2 Azure GUIからポートをフォワードする
