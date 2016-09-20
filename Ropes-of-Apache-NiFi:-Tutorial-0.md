@@ -20,4 +20,37 @@ MacまたはLinuxで、`sandbox.hortonworks.com`をホストのリストに追�
 echo '{Host-Name} sandbox.hortonworks.com' | sudo tee -a /private/etc/hosts
 ```
 
+Windows 7で`sandbox.hortonworks.com`をホストリストに追加するには、git bashを開き、以下のコマンドを入力します、`{Host-Name}`は適切にsandboxのホストで置換してください:
+
+```
+echo '{Host-Name} sandbox.hortonworks.com' | tee -a /c/Windows/System32/Drivers/etc/hosts
+```
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/realtime-event-processing-with-hdf/lab0-nifi/changing-hosts-file.png)
+
+## 概要
+
+- Step 1: NiFiのインストール前にNiFi実行環境を確認する
+  - 1.1 Sandbox上にHDF 2.0のインストールを計画する
+  - 1.2 ローカルマシン上にHDF 2.0のインストールを計画する
+- Step 2: NiFiをダウンロードし、Sandbox上にインストールする (Option 1)
+- Step 3: NiFiをダウンロードし、ローカルマシン上にインストールする (Option 2)
+- Step 4: Sandbox上でNiFiを起動する
+  - 4.1 VirtualBox GUIからポートをフォワードする
+  - 4.2 Azure GUIからポートをフォワードする
+- Step 4: ローカルマシン上でNiFiを起動する
+- まとめ
+
+
+
+### Step 1: NiFiのインストール前にNiFi実行環境を確認する
+### 1.1 Sandbox上にHDF 2.0のインストールを計画する
+### 1.2 ローカルマシン上にHDF 2.0のインストールを計画する
+### Step 2: NiFiをダウンロードし、Sandbox上にインストールする (Option 1)
+### Step 3: NiFiをダウンロードし、ローカルマシン上にインストールする (Option 2)
+### Step 4: Sandbox上でNiFiを起動する
+### 4.1 VirtualBox GUIからポートをフォワードする
+### 4.2 Azure GUIからポートをフォワードする
+### Step 4: ローカルマシン上でNiFiを起動する
+### まとめ
 
