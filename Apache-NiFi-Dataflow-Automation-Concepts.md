@@ -30,6 +30,18 @@ NiFiはユーザに対して不必要な情報をデータから除去し、よ�
 
 ## 3. NiFiデータフロー作成手順を理解する
 
+### 3.1 NiFi HTMLインタフェースの紹介
+
+Hortonworks SandobxからNiFiを起動している場合は`localhost:6434/nifi`、ローカルマシンでNiFiを起動している場合は`localhost:8080/nifi`からNiFiにアクセスすると、[NiFi's User Interface (UI)](http://docs.hortonworks.com/HDPDocuments/HDF1/HDF-1.2.0.1/bk_UserGuide/content/User_Interface.html)が画面に表示されます。
+このUIを使用してデータフローを構築します。
+UIには、チュートリアルのデータフローを構築、可視化、監視、変更そして管理するためのキャンバスと仕組みが備わっています。
+**components**ツールバーにはすべてのデータフロー作成用ツールがあります。
+**actions**ツールバーにはDFMがフローを管理し、NiFiの管理者がユーザのおアクセス権限やシステムプロパティを管理するためのボタンがあります。
+**search**ツールバーでは、データフロー内の任意のコンポーネントを検索できます。
+以下の画像は、各ツールバーの場所を示しています。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab-concepts-nifi/nifi_dataflow_html_interface.png)
+
 ## 4. NiFiの主要コンセプト
 
 ## 5. NiFiの歴史
