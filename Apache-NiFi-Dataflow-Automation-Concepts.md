@@ -9,12 +9,12 @@
 
 ## 概要
 
-1. Apache NiFiとは?
-2. NiFiは誰が、何のために使うもの?
-3. NiFiデータフロー作成手順を理解する
-4. NiFiの主要コンセプト
-5. NiFiの歴史
-6. さらに理解を深めるために
+- 1. Apache NiFiとは?
+- 2. NiFiは誰が、何のために使うもの?
+- 3. NiFiデータフロー作成手順を理解する
+- 4. NiFiの主要コンセプト
+- 5. NiFiの歴史
+- さらに理解を深めるために
 
 ## 1. Apache NiFiとは?
 
@@ -116,4 +116,22 @@ Add Processorsウィンドウを見てみましょう。目的のプロセッサ
 
 ## 5. NiFiの歴史
 
-## 6. さらに理解を深めるために
+Apache NiFiは2014年秋のNSA Technology Transfer Programが起源となっています。
+NiFiは2015年7月にApache公式プロジェクトの一つとなりました。
+NiFiはそれ以前の8年間、開発されてきました。
+NiFiは人々がより簡単に、何行ものコードを記述することなく、データ・イン・モーションを自動化し、管理するためのアイデアをもとに開発されています。
+そのため、ユーザインタフェースは多くのツールのような形で構成されていて、グラフ上にドロップして、つなげることができます。
+NiFiは複数経路のデータフロー、あらゆるデータソースからのデータ取込、データの分散、セキュリティやガバナンスといった、データ・イン・モーション固有の多くの課題を解決するために作成されています。
+NiFiは様々なバックグラウンド(開発、ビジネス)を持つユーザの皆さまがこれらの課題に取り組む際に有効なツールです。
+
+## さらに理解を深めるために
+
+コンセプト章で取り上げたトピックはチュートリアル向けに簡潔に説明しています。
+
+- これらのコンセプトについてより深く学びたい方は、[Getting Started with NiFi](https://nifi.apache.org/docs/nifi-docs/html/getting-started.html)をご覧ください。
+- 特定の機能についてさらに学習するには、[Hortonworks NiFi User Guide](http://docs.hortonworks.com/HDPDocuments/HDF1/HDF-1.2.0.1/bk_UserGuide/content/index.html)をご覧ください。
+
+NiFiを利用した興味深いユースケースの記事:
+- [CREDIT CARD FRAUD PREVENTION ON A CONNECTED DATA PLATFORM](http://hortonworks.com/blog/credit-card-fraud-prevention-on-a-connected-data-platform/)
+- [QUALCOMM, HORTONWORKS SHOWCASE CONNECTED CAR PLATFORM AT TU-AUTOMOTIVE DETROIT](http://hortonworks.com/blog/qualcomm-hortonworks-showcase-connected-car-platform-tu-automotive-detroit/)
+- [CYBERSECURITY: CONCEPTUAL ARCHITECTURE FOR ANALYTIC RESPONSE](http://hortonworks.com/blog/cybersecurity-conceptual-architecture-for-analytic-response/)
