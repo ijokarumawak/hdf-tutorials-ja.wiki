@@ -97,9 +97,21 @@ Add Processorsウィンドウを見てみましょう。目的のプロセッサ
 ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab-concepts-nifi/run_dataflow_lab1_nifi_learn_ropes_concepts_section.png)
 
 
-
 ## 4. NiFiの主要コンセプト
 
+データフローの構築手順を学習する際、多くのNiFiの主要コンセプトに触れました。フローファイル、プロセッサ、コネクションといった用語の意味は何だろうかと思ったかもしれません。
+これらの用語を簡単に確認しておきましょう、チュートリアルの中でも度々目にすることになります。
+チュートリアルを最大限に活かすためです。**Table 1**は各用語の概要を示します:
+
+**Table 1**: NiFiコアコンセプト
+
+| NiFi用語 | 説明 |
+|----------|-----|
+|フローファイル、FlowFile|システム内を移動するデータ、NiFiに取り込まれたデータ。このデータは属性(Attributes)とコンテンツを保持する。|
+|プロセッサ、Processor|外部ソースからデータを取得するツール、フローファイルの属性やコンテンツに対しアクションを実行し、外部ソースへとデータを発信する。|
+|コネクション、Connection|プロセッサ間のリンク、データの行き先を決めるキューとリレーションシップを保持する。|
+|フローコントローラ、Flow Controller|プロセッサ間のフローファイル転送を実現するブローカとして振る舞う。|
+|プロセスグループ、Process Group|プロセッサ、ファンネルなどを組み合わせ、新規コンポーネントの作成を可能とする|
 
 
 ## 5. NiFiの歴史
