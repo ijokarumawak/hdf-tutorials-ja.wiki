@@ -137,11 +137,11 @@ SandobxにはHDFがプリインストールされていないので、HDFをHort
 
 以下の手順でNiFiをインストールしましょう:
 
-1. **ローカルマシン**でターミナルウィンドウ(Mac、Linux)またはgit bash(Windows)を開きます。**install-nifi.sh**をGithubリポジトリからダウンロードします。以下のコマンドをコピー&ペーストしましょう:
+- 1. **ローカルマシン**でターミナルウィンドウ(Mac、Linux)またはgit bash(Windows)を開きます。**install-nifi.sh**をGithubリポジトリからダウンロードします。以下のコマンドをコピー&ペーストしましょう:
 
 ```
 cd
-curl -o install-nifi.sh https://raw.githubusercontent.com/hortonworks/tutorials/hdp/assets/realtime-event-                processing/install-nifi.sh
+curl -o install-nifi.sh https://raw.githubusercontent.com/hortonworks/tutorials/hdp/assets/realtime-event-processing/install-nifi.sh
 chmod +x ./install-nifi.sh
 ```
 
