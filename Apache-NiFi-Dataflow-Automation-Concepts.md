@@ -42,7 +42,18 @@ UIには、チュートリアルのデータフローを構築、可視化、監
 
 ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab-concepts-nifi/nifi_dataflow_html_interface.png)
 
+### 3.2 プロセッサ追加ダイアログの概要
+
+すべてのデータフローにはプロセッサが必要です。プロセッサアイコン![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/processor_nifi_iot.png)を使用し、プロセッサをデータフローに追加します。
+Add Processorsウィンドウを見てみましょう。目的のプロセッサを探す手段は3つあります。**processor list**にはおよそ180の項目が各プロセッサの説明と共に表示されています。**tag cloud**にはカテゴリが表示され、特定のユースケースに関連するプロセッサを探す際には、そのタグを選択し、適切なプロセッサを簡単に見つけることができます。
+**filter bar**は入力されたキーワードによってプロセッサを検索します。
+以下の画像はAdd Processorウィンドウ内でこれらが表示される位置を示しています。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab-concepts-nifi/add_processor_window.png)
+
 ## 4. NiFiの主要コンセプト
+
+
 
 ## 5. NiFiの歴史
 
