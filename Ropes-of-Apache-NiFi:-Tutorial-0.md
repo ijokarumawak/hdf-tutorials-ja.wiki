@@ -165,7 +165,7 @@ HDF TAR.GZファイルのパス、Sandboxホスト名、sshポート番号、HDF
 
 ### Step 3: NiFiをダウンロードし、ローカルマシン上にインストールする (Option 2)
 
-
+- 1. ブラウザを開きます。
 
 ### Step 4: Sandbox上でNiFiを起動する
 ### 4.1 VirtualBox GUIからポートをフォワードする
