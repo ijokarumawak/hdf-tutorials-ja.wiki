@@ -82,7 +82,21 @@ Add Processorsウィンドウを見てみましょう。目的のプロセッサ
 ユーザがリレーションシップを選択し、実行結果にもとづき、データのルーティング先が決まります。
 プロセッサは0以上の自動終了リレーションシップを持つこともできます。
 フローファイルの処理結果が自動終了リレーションシップと一致する場合、そのフローファイルはフローから削除されます。
-例えば、もし**EvaluateXPath**のunmatchedリレーションシップがAuto Terminateとなっていて、実行結果が
+例えば、もし**EvaluateXPath**のunmatchedリレーションシップがAuto Terminateとなっていて、XPathの実行結果が不一致であった場合、フローファイルはフローから削除されます。そうでない場合、フローファイルは次のプロセッサへとmatchedを経由して送られます。
+以下の画像はコネクションとリレーションシップを定義しています。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab-concepts-nifi/completed-data-flow-lab1-connection_relationship_concepts.png)
+
+## 3.6 NiFiデータフローの実行
+
+データフロー内のコンポーネントを設定し、結合し終えたら、データフローが正常に動作するか確認すべき点が少なくとも3つあります。
+すべてのリレーションシップが設定されていること、コンポーネントが正しく設定され、停止中であり、有効であり、アクティブなタスクが無いことを確認しましょう。
+確認が済んだら、プロセッサを選択して、actionsツールバーにある再生シンボル![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/start_button_nifi_iot.png)をクリックし、データフローを実行します。
+以下の画像は実行中のデータフローを示しています。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab-concepts-nifi/run_dataflow_lab1_nifi_learn_ropes_concepts_section.png)
+
+
 
 ## 4. NiFiの主要コンセプト
 
