@@ -136,6 +136,20 @@ Traffic XMLシミュレータを利用してNiFiが生成したデータをNextB
 
 > 注: プロセッサに関する詳細情報を得るには、ExecuteProcessを右クリックし、**usage**を選択します。アプリケーション内にウィンドウが開き、プロセッサのドキュメンテーションが表示されます。また、プロセッサグループの背景として色付きのラベルを利用する方法は**付録 B**を参照してください。
 
+1.3 一般的なプロセッサの問題を解決する
+
+先程の画像内にある9つのプロセッサの左上には、ワーニングシンボル![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/warning_symbol_nifi_iot.png)が表示されているのに気づいたでしょうか。これらのワーニングシンボルはプロセッサが不正であることを示しています。
+
+1. 問題を解決するには、プロセッサ上でホバリングします、例えば、**GetFile**プロセッサ上でホバリングすると、警告メッセージが表示されます。
+このメッセージはこのプロセッサを実行するために必要な情報を示しています。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/warning_getFile_processor_nifi_lab1.png)
+
+このワーニングメッセージは、プロセッサがデータを取得するディレクトリパスを指定する必要があり、リレーションシップを確立するコネクションが必要であることを示しています。
+各プロセッサには各々のアラートメッセージがあります。すべてのワーニングメッセージを除去し、実行可能なデータフローとするために各プロセッサを設定し、接続しましょう。
+
+
+
 ## Step 2: XMLシミュレータデータフローセクションの作成
 ## Step 3: 重要属性抽出データフローセクションの作成
 ## Step 4: フィルタ&JSON変換データフローセクションの作成
