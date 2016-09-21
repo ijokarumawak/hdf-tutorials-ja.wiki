@@ -127,3 +127,5 @@ GetHTTPプロセッサの利用方法も学び、ライブストリームをNext
 - [NextBus XML Live Feed](https://www.nextbus.com/xmlFeedDocs/NextBusXMLFeed.pdf)
 - [Hortonworks NiFi User Guide](http://docs.hortonworks.com/HDPDocuments/HDF1/HDF-1.2.0.1/bk_UserGuide/content/index.html)
 - [Hortonworks NiFi Developer Guide](http://docs.hortonworks.com/HDPDocuments/HDF1/HDF-1.2.0.1/bk_DeveloperGuide/content/index.html)
+
+[前へ](Ropes-of-Apache-NiFi%3A-Tutorial-2)
