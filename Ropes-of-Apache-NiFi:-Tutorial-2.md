@@ -90,6 +90,26 @@ https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${Latitude
 > 注: 上記URL内のAPIキーはご自身のものに置換してください。
 
 ## Step 2: 地理的位置情報エンリッチメントデータフローセクションの作成
+
+地理的位置情報エンリッチメントをデータフローに追加するには、6つのプロセッサが必要です。
+各プロセッサはエンリッチしたデータを宛先に転送する際に重要な役割を担います:
+
+- **InvokeHTTP** HTTPリクエストを実行し、Google Places APIから車両ロケーション付近の場所データを取得します。
+- **EvaluateJsonPath** neighborhoods_nearbyとcityデータ要素をJSONから抽出します。
+- **RouteOnAttribute** neighborhoods_nearbyとcityが空でないフローファイルをルーティングします。
+- **AttributesToJSON** JSONコンテンツを結合し、フローファイルをマージします。
+- **PutFile** エンリッチしたフローファイルの地理的位置情報コンテンツをローカルファイルシステムに保存します。
+
+### 2.1 学習の目的: データフローに地理的エンリッチメントの追加
+
+- 地理的エンリッチメントAPIデータの取込、フィルタ、保存に利用するプロセッサを追加/設定/結合する
+- 問題が発生したら解決する
+- データフローを実行する
+
+### InvokeHTTP
+
+
+
 ## Step 3: NiFiデータフローの実行
 ## まとめ
 ## さらに理解を深めるために
