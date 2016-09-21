@@ -159,8 +159,83 @@ Traffic XMLシミュレータを利用してNiFiが生成したデータをNextB
 プロセッサの設定、接続について詳しく知るには、[Hortonworks Apache NiFi User Guide](http://docs.hortonworks.com/HDPDocuments/HDF1/HDF-1.2.0.1/bk_UserGuide/content/ch_UserGuide.html)のBuilding a DataFlow: section 6.2, 6.5を参照してください。
 
 
-
 ## Step 2: XMLシミュレータデータフローセクションの作成
+
+### 2.1 GetFile
+
+1. [trafficLocs_data_for_simulator.zip](https://github.com/hortonworks/tutorials/blob/hdp/assets/learning-ropes-nifi-lab-series/trafficLocs_data_for_simulator.zip?raw=true)をダウンロードします。
+
+### オプション 1: Sandbox上でNiFiを実行
+
+**Sandbox上でNiFiを実行**する場合、shellへSSH接続します。(ローカルマシンの場合は次のセクションへ):
+
+```
+ssh root@127.0.0.1 -p 2222
+```
+
+新規の`/tmp/nifi/input`ディレクトリを作成し、zipファイルをSandboxに以下のコマンドで転送しましょう:
+
+```
+mkdir -p /tmp/nifi/input
+exit
+scp -P 2222 ~/Downloads/trafficLocs_data_for_simulator.zip root@localhost:/tmp/nifi/input
+```
+
+### オプション 2: ローカルマシン上でNiFiを実行
+
+**ローカルマシン上でNiFiを実行**する場合、新規フォルダ`/tmp/nifi/input`を以下のコマンドで作成します:
+
+```
+mkdir -p /tmp/nifi/input
+cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
+```
+
+**GetFile**プロセッサを右クリックし、**configure**をドロップダウンメニューから選択します。
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/configure_processor_nifi_iot.png)
+
+**表 3**: 更新するGetfileのプロパティ
+
+|プロパティ|値|
+|---------|--|
+|Input Directory|/tmp/nifi/input|
+|Keep Source File|true|
+
+- **Input Directory** データフローへと取り込むデータの場所
+- **Keep Source File** ディレクトリ内のソースファイルをデータ取り込み後も残すか否か
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/getFile_config_property_tab_window.png)
+
+**画像 3**: GetFileのConfiguration Propertyタブウィンドウ
+
+3. これで各プロパティが更新されました。**Schedulingタブ**を表示し、**Run Schedule**を0 secから`1 sec`に変更します、このプロセッサは1秒ごとに実行されるようになります。システムリソースを過度に利用することを避けるためです。
+
+4. 必須の項目を更新したので、**Apply**をクリックします。**GetFile**から矢印のアイコンを**UnpackContent**プロセッサにドラッグして接続します。Create Connectionウィンドウが表示されたら、**success**のチェックボックスがチェックされていることを確認してください。チェックされていない場合はチェックし、Addをクリックします。
+
+2.2 UnpackContent
+
+1. プロセッサ設定の**Properties**タブを開きます。表4に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
+
+**表 4**: 更新するUnpackContentPropertyの値
+
+|プロパティ|値|
+|---------|--|
+|Packaging Format|zip|
+
+**Packaging Format** ファイル作成時に利用された圧縮形式を指定します。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/unpackContent_config_property_tab_window.png)
+
+**画像 4**: UnpackContent Configuration Property Tab Window
+
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**と**original**をチェックし、**Apply**をクリクします。
+
+3. **UnpackContent**を**ControlRate**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
+
+2.3 ControlRate
+
+
+
+
 ## Step 3: 重要属性抽出データフローセクションの作成
 ## Step 4: フィルタ&JSON変換データフローセクションの作成
 ## Step 5: NiFiデータフローの実行
