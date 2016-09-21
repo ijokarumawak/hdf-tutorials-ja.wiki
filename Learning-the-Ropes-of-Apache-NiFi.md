@@ -1,4 +1,4 @@
-# Apache NiFiの定石を学ぶ
+# Apache NiFiの慣例を学ぶ
 
 原文: [Learning the Ropes of Apache NiFi](http://hortonworks.com/hadoop-tutorial/learning-ropes-apache-nifi/)
 
