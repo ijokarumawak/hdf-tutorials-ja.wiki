@@ -222,7 +222,7 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 |---------|----|
 |Packaging Format|zip|
 
-**Packaging Format** ファイル作成時に利用された圧縮形式を指定します。
+- **Packaging Format** ファイル作成時に利用された圧縮形式を指定します。
 
 ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/unpackContent_config_property_tab_window.png)
 
@@ -245,9 +245,9 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 |Maximum Rate|1|
 |Time Duration|6 second|
 
-**Rate Control Criteria** 転送する前にフローファイルの数をカウントするようにします。
-**Maximum Rate** 一度に1フローファイルずつ転送するようにします。
-**Time Duration** 6秒ごとに1フローファイルだけこのプロセッサから転送されるようにします。
+- **Rate Control Criteria** 転送する前にフローファイルの数をカウントするようにします。
+- **Maximum Rate** 一度に1フローファイルずつ転送するようにします。
+- **Time Duration** 6秒ごとに1フローファイルだけこのプロセッサから転送されるようにします。
 
 ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/controlRate_config_property_tab_window.png)
 
@@ -272,8 +272,8 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 |Destination|flowfile-attribute|
 |Last_Time|//body/lastTime/@time|
 
-**Destination** XPath式の評価結果をフローファイルの属性として保存します。
-**Last_Time** XMLファイルからtimeノードの値を取得する、フローファイルの属性とXPathの式です。
+- **Destination** XPath式の評価結果をフローファイルの属性として保存します。
+- **Last_Time** XMLファイルからtimeノードの値を取得する、フローファイルの属性とXPathの式です。
 
 ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/evaluateXPath_config_property_tab_window.png)
 
@@ -302,7 +302,7 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 |---------|----|
 |filename|${UUID()}|
 
-**filename** 各フローファイルにユニークな識別子を付与します
+- **filename** 各フローファイルにユニークな識別子を付与します
 
 ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/updateAttribute_config_property_tab_window.png)
 
@@ -327,8 +327,8 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 |Vehicle_ID|//vehicle/@id|
 |Vehicle_Speed|//vehicle/@speedKmHr|
 
-**Destination** XPath式の結果をフローファイルの属性に保存するため、flowfile-attributeを設定します。 
-**5つのユーザ定義属性** 次のプロセッサでNiFiエクスプレッションフィルタリングの条件に利用する値を保持します。
+- **Destination** XPath式の結果をフローファイルの属性に保存するため、flowfile-attributeを設定します。 
+- **5つのユーザ定義属性** 次のプロセッサでNiFiエクスプレッションフィルタリングの条件に利用する値を保持します。
 
 ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/evaluateXPath_extract_splitFlowFiles_config_property_tab.png)
 
@@ -343,49 +343,48 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 
 ### 4.1 RouteOnAttribute
 
-1. プロセッサ設定の**Properties**タブを開きます。表9に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
+1. プロセッサ設定の**Properties**タブを開きます。
+**New property**ボタンを選択して新規ダイナミックプロパティを追加します。
+以下の表に示すとおり、プロパティ名と値をプロパティタブから追加してください:
 
-
-**表 9**: 更新するControlRateプロパティの値
+**表 9**: 更新するRouteOnAttributeプロパティの値
 
 |プロパティ|値|
 |---------|----|
-|Rate Control Criteria|flowfile count|
-|Maximum Rate|1|
-|Time Duration|6 second|
+|Filter_Attributes|${Direction_of_Travel:isEmpty():not():and(${Last_Time:isEmpty():not()}):and(${Latitude:isEmpty():not()}):and(${Longitude:isEmpty():not()}):and(${Vehicle_ID:isEmpty():not()}):and(${Vehicle_Speed:equals('0'):not()})}|
 
-**XXX** 
+- **Filter_Attributes** XPath式で取得したフローファイルの属性値を利用し、少なくともひとつの属性が空であるか、speed属性が0のフローファイルをフィルタアウトします。そうでないフローファイルは後続のプロセッサに渡されます。
 
-![]()
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/routeOnAttribute_config_property_tab_window.png)
 
-**画像 9**:  Configuration Property Tab Window
+**画像 9**: RouteOnAttribute Configuration Property Tab Window
 
-2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**unmatched**をチェックし、**Apply**をクリックします。
 
-3. **ControlRate**を**EvaluateXPath**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
+3. **RouteOnAttribute**を**AttributesToJSON**に接続します。Create Connectionウィンドウが表示されたら、**Filter_Attributes**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
 
 ### 4.2 AttributesToJSON
 
 1. プロセッサ設定の**Properties**タブを開きます。表10に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
 
 
-**表 10**: 更新するControlRateプロパティの値
+**表 10**: 更新するAttributesToJSONプロパティの値
 
 |プロパティ|値|
 |---------|----|
-|Rate Control Criteria|flowfile count|
-|Maximum Rate|1|
-|Time Duration|6 second|
+|Attributes List|Vehicle_ID, Direction_of_Travel, Latitude, Longitude, Vehicle_Speed, Last_Time|
+|Destination|flowfile-content|
 
-**XXX** 
+- **Attribute List** パラメータで指定したフローファイル属性をJSON形式で出力します
+- **Destination** 出力をフローファイルのコンテンツに保存します
 
-![]()
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/attributesToJSON_config_property_tab_window.png)
 
-**画像 10**:  Configuration Property Tab Window
+**画像 10**: AttributesToJSON Configuration Property Tab Window
 
 2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
 
-3. **ControlRate**を**EvaluateXPath**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
+3. **AttributesToJSON**を**MergeContent**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
 
 ### 4.3 MergeContent
 
@@ -396,40 +395,40 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 
 |プロパティ|値|
 |---------|----|
-|Rate Control Criteria|flowfile count|
-|Maximum Rate|1|
-|Time Duration|6 second|
+|Minimum Number of Entries|10|
+|Maximum Number of Entries|15|
+|Delimiter Strategy|Text|
+|Header|[|
+|Footer|]|
+|Demarcator|, {now-press-shift-enter}|
 
-**XXX** 
+- **Minimum Number of Entries** 少なくとも指定した数のフローファイルを待ち受け、それらを単一のフローファイルにマージします
+- **Maximum Number of Entries** 指定した数を超えるフローファイルは受け付けず、それらをマージします
+- **Delimiter Strategy** ヘッダ、フッタとDemarcatorのフォーマット条件をTextに指定します
+- **Header** ファイルの先頭に指定の値を挿入します
+- **Footer** ファイルの末尾に指定の値を挿入します
+- **Demarcator** ファイル内の各行の末尾に指定の値を挿入します
 
-![]()
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**と**original**をチェックし、**Apply**をクリックします。
 
-**画像 6**:  Configuration Property Tab Window
-
-2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
-
-3. **ControlRate**を**EvaluateXPath**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
+3. **MergeContent**を**PutFile**に接続します。Create Connectionウィンドウが表示されたら、**merged**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
 
 ### 4.4 PutFile
 
 1. プロセッサ設定の**Properties**タブを開きます。表12に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
 
 
-**表 12**: 更新するControlRateプロパティの値
+**表 12**: 更新するPutFileプロパティの値
 
 |プロパティ|値|
 |---------|----|
-|Rate Control Criteria|flowfile count|
-|Maximum Rate|1|
-|Time Duration|6 second|
+|Directory|/tmp/nifi/output/filtered_transitLoc_data|
 
-**XXX** 
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/putFile_config_property_tab_window.png)
 
-![]()
+**画像 12**: PutFile Configuration Property Tab Window
 
-**画像 12**:  Configuration Property Tab Window
-
-2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**と**success**をチェックし、**Apply**をクリックします。
 
 ## Step 5: NiFiデータフローの実行
 ## まとめ
