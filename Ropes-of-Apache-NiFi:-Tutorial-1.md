@@ -263,27 +263,33 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 ### 3.1 EvaluateXPath
 
 1. プロセッサ設定の**Properties**タブを開きます。表6に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
+表6の二つ目のプロパティは、**New Property**ボタンを選択して、XPath式の新規ダイナミックプロパティを追加します。以下の表にあるプロパティ名と値をプロパティタブで入力します:
 
-
-**表 6**: 更新するControlRateプロパティの値
+**表 6**: 更新するEvaluateXPathプロパティの値
 
 |プロパティ|値|
 |---------|----|
-|Rate Control Criteria|flowfile count|
-|Maximum Rate|1|
-|Time Duration|6 second|
+|Destination|flowfile-attribute|
+|Last_Time|//body/lastTime/@time|
 
-**XXX** 
+**Destination** XPath式の評価結果をフローファイルの属性として保存します。
+**Last_Time** XMLファイルからtimeノードの値を取得する、フローファイルの属性とXPathの式です。
 
-![]()
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/evaluateXPath_config_property_tab_window.png)
 
-**画像 6**:  Configuration Property Tab Window
+**画像 6**: EvaluateXPath Configuration Property Tab Window
 
-2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**と**unmatched**をチェックし、**Apply**をクリックします。
 
-3. **ControlRate**を**EvaluateXPath**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
+3. **EvaluateXPath**を**SplitXML**に接続します。Create Connectionウィンドウが表示されたら、**matched**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
 
 ### 3.2 SplitXML
+
+1. SplitXMLの**Properties**設定はデフォルトのままとします。
+
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**と**original**をチェックし、**Apply**をクリックします。
+
+3. **SplitXML**を**UpdateAttribute**に接続します。Create Connectionウィンドウが表示されたら、**split**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
 
 ### 3.3 UpdateAttribute
 
