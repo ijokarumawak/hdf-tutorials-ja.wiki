@@ -65,10 +65,10 @@
 - 問題が発生したら解決する
 - NiFiデータフローを実行する
 
-これから作成するデータフローでは、表 1に示す乗換データから次のXML属性を抽出します。
+これから作成するデータフローでは、表 1に示す計測データから次のXML属性を抽出します。
 EvaluateXPathを利用した抽出方法は、データフロー作成時に説明します。
 
-**表 1: 乗換データから抽出するXML属性**
+**表 1: 計測データから抽出するXML属性**
 
 |属性名|型|コメント|
 |-----|----|------|
@@ -79,7 +79,7 @@ EvaluateXPathを利用した抽出方法は、データフロー作成時に説�
 |speedKmHr|float64|Vehicle speed (km/h)|
 |dirTag|float64|Direction of travel|
 
-データを抽出、フィルタ、変換した後、乗換位置データを保持する新しいファイルが、表2に示すInput Directoryに保存されます。
+データを抽出、フィルタ、変換した後、計測位置データを保持する新しいファイルが、表2に示すInput Directoryに保存されます。
 RouteOnAttribute、AttributesToJSON、PutFileプロセッサを利用して表2の条件を満たす方法は後で学習します。
 
 **表 2: その他のデータフロー要件**
@@ -91,7 +91,7 @@ RouteOnAttribute、AttributesToJSON、PutFileプロセッサを利用して表2�
 |File Format|JSON|
 |Filter For|id, time, lat, lon, speedKmHr, dirTag|
 
-乗換センサーデータをSan Francisco MuniのM-Ocean Viewルートから取得、フィルタ、変換、保存するデータフローを構築しましょう。
+計測センサーデータをSan Francisco MuniのM-Ocean Viewルートから取得、フィルタ、変換、保存するデータフローを構築しましょう。
 Traffic XMLシミュレータを利用してNiFiが生成したデータをNextBusとGoogleによって可視化すると、以下の画像のようになります:
 
 ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/live_stream_sf_muni_nifi_learning_ropes.png)
@@ -431,6 +431,36 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**と**success**をチェックし、**Apply**をクリックします。
 
 ## Step 5: NiFiデータフローの実行
+
+1. ワーニングシンボルが消えたらプロセッサが正常に設定できています。
+プロセッサには赤いストップシンボル![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/stop_symbol_nifi_iot.png)が左上に表示され、実行の準備ができています。
+すべてのプロセッサを選択するには、**シフトキー**を押しながら、データフロー全体をマウスでドラッグします。
+
+2. すべてのプロセッサを選択したら、actionsツールバーのスタートボタン![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/start_button_nifi_iot.png)をクリックします。画面は以下の画像のようになっているはずです:
+
+  ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/run_dataflow_lab1_nifi_learn_ropes.png)
+
+3. プロセッサが何をしているのか、また表示情報を素早く確認するには、グラフを右クリックして、**refresh status**ボタン![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/refresh_nifi_iot.png)をクリックします。
+
+### ターミナルからデータを確認 (オプション 1)
+
+4. ファイルにデータが書き込まれたか確認するには、ターミナルを開くか、NiFiのデータ来歴(Data Provenance)を利用します。
+PutFileプロセッサで指定したディレクトリに移動します。
+ファイルの一覧を確認し、最も新しく作成されたファイルを開き、フィルタリングされた計測データを確認しましょう。
+チュートリアルでは、出力ディレクトリパスは: `/tmp/nifi/output/filtered_transitLoc_data`を使用しました。
+
+```
+cd /tmp/nifi/output/filtered_transitLoc_data
+ls
+vi 22169558941607
+```
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/commands_enter_sandbox_shell_lab1.png)
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/filtered_vehicle_locations_data_nifi_learn_ropes.png)
+
+> 注: viエディタを終了するには`esc`を押し、`:q`を入力します。
+
 ## まとめ
 ## 付録 A: NiFiデータフローレビュー
 ## 付録 B: プロセッサグループのラベル作成
