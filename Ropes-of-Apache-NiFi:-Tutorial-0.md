@@ -266,5 +266,23 @@ viエディタを終了するには、`esc`を押し、`:wq`と入力し、フ�
 6. `http://sandbox.hortonworks.com:9090/nifi/`でNiFiを開きます。1、2分NiFiのロードを待ちます。
 
 ### Step 5: ローカルマシン上でNiFiを起動する
+
+ローカルマシン上にNiFiをダウンロード、インストールした場合、次の手順でNiFiを起動します。
+
+NiFiの起動方法は3つあります: NiFiをフォアグラウンド、またはバックグラウンドで起動、あるいはサービスとして起動します。詳細は[HDF Install and Setup Guide](http://docs.hortonworks.com/HDPDocuments/HDF1/HDF-1.2.0.1/bk_HDF_InstallSetup/content/starting-nifi.html)をご覧ください。
+
+1. バックグランドでNiFiを起動するには、ターミナルウィンドウかgit bashを開き、NiFiインストールディレクトリへ移動し、次のコマンドを実行します:
+
+```
+./HDF-1.2.0.1-1/nifi/bin/nifi.sh start
+```
+
+2. NiFiを`http://sandbox.hortonworks.com:8080/nifi/`で開きます。NiFiのロード完了まで1、2分待ちます。
+
 ### まとめ
+
+おめでとうございます！NiFiがVM、またはお使いのコンピュータに直接インストールできるようになりました。
+NiFiのダウンロード、インストール、起動方法も学びましたね。
+NiFiが起動したので、データフロー作成の準備が整いました。
+
 
