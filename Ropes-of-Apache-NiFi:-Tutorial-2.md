@@ -180,21 +180,21 @@ Auto terminate relationshipsにある**unmatched**をチェックします。
 ### AttributesToJson
 
 1. AttributesToJsonプロセッサをNiFiのグラフに追加します。**RouteOnAttribute**を**AttributesToJson**に接続します。
-Create Connectionウィンドウが表示されたら、**Response**がチェックされていることを確認し、Applyをクリックします。
+Create Connectionウィンドウが表示されたら、**RouteNearbyNeighborhoods**がチェックされていることを確認し、Applyをクリックします。
 
-2. InvokeHTTPプロパティ設定タブで**表4**に示すプロパティを設定します。
+2. AttributesToJSONのプロパティ設定タブで**表4**に示すプロパティを設定します。
 
-**表4**: 設定するInvokeHTTPプロパティの値
+**表4**: 設定するAttributesToJSONプロパティの値
 
 |プロパティ|値|
 |----|----|
+|Attributes List|Vehicle_ID, city, Latitude, Longitude, neighborhoods_nearby, Last_Time|
+|Destination|flowfile-content|
 
-- **** 
-
-![]()
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab2-geo-location-enrichment-nifi-lab-series/attributesToJSON_geoEnrich_config_property_tab_window.png)
 
 3. **Settings**タブを表示します。
-Auto terminate relationshipsにある**unmatched, failure**をチェックします。
+Auto terminate relationshipsにある**failure**をチェックします。
 **Apply**ボタンをクリックします。
 
 ### MergeContent
@@ -202,19 +202,24 @@ Auto terminate relationshipsにある**unmatched, failure**をチェックしま
 1. MergeContentプロセッサをNiFiのグラフに追加します。**AttributesToJson**を**MergeContent**に接続します。
 Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、Applyをクリックします。
 
-2. InvokeHTTPプロパティ設定タブで**表5**に示すプロパティを設定します。
+2. MergeContentプロパティ設定タブで**表5**に示すプロパティを設定します。
+Demarcatorプロパティには、`,`を入力した後、`shift+enter`を入力します。
 
-**表5**: 設定するInvokeHTTPプロパティの値
+**表5**: 設定するMergeContentプロパティの値
 
 |プロパティ|値|
 |----|----|
+|Minimum Number of Entries|10|
+|Maximum Number of Entries|15|
+|Delimiter Strategy|Text|
+|Header|[|
+|Footer|]|
+|Demarcator|, {press-shift+enter}|
 
-- **** 
-
-![]()
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab2-geo-location-enrichment-nifi-lab-series/mergeContent_geoEnrich_config_property_tab_window.png)
 
 3. **Settings**タブを表示します。
-Auto terminate relationshipsにある**unmatched, failure**をチェックします。
+Auto terminate relationshipsにある**failure,original**をチェックします。
 **Apply**ボタンをクリックします。
 
 ### PutFile
@@ -222,20 +227,20 @@ Auto terminate relationshipsにある**unmatched, failure**をチェックしま
 1. PutFileプロセッサをNiFiのグラフに追加します。**MergeContent**を**PutFile**に接続します。
 Create Connectionウィンドウが表示されたら、**merged**がチェックされていることを確認し、Applyをクリックします。
 
-2. InvokeHTTPプロパティ設定タブで**表6**に示すプロパティを設定します。
+2. PutFileのプロパティ設定タブで**表6**に示すプロパティを設定します。
 
-**表6**: 設定するInvokeHTTPプロパティの値
+**表6**: 設定するPutFileプロパティの値
 
 |プロパティ|値|
 |----|----|
+|Directory|/tmp/nifi/output/nearby_neighborhoods_search|
 
-- **** 
-
-![]()
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab2-geo-location-enrichment-nifi-lab-series/putFile_geoEnrich_config_property_tab_window.png)
 
 3. **Settings**タブを表示します。
-Auto terminate relationshipsにある**unmatched, failure**をチェックします。
+Auto terminate relationshipsにある**success**をチェックします。
 **Apply**ボタンをクリックします。
+プロセッサを自身に接続し、Create Connectionウィンドウが表示されたら、**failure**をチェックします。
 
 
 ## Step 3: NiFiデータフローの実行
