@@ -96,6 +96,25 @@ NextBusライブストリームから受信するリアルタイムデータ用�
 
 ## Step 2: NiFiデータフローを実行する
 
+NextBus San Francisco Muniライブストリームの取込をデータフローに追加しました。
+データフローを実行し、期待する結果が得られているか、出力ディレクトリを確認しましょう。
+
+1. actionsツールバーにあるスタートボタン![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/start_button_nifi_iot.png)をクリックします。以下のような画面になっているはずです:
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab3-ingest-nextbus-live-stream-nifi-lab-series/complete_dataflow_lab3_live_stream_ingestion.png)
+
+2. 出力ディレクトリにあるデータが正しいか確認しましょう。
+以下のディレクトリに移動し、ランダムに一つを開き、データを確認します。
+
+```
+cd /tmp/nifi/output/nearby_neighborhoods_liveStream
+ls
+vi 58849126478211
+```
+
+以下の画像のような近隣情報が取得できましたか?
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab3-ingest-nextbus-live-stream-nifi-lab-series/nextbus_liveStream_output_lab3.png)
 
 ## まとめ
 
