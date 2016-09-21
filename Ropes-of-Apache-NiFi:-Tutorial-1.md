@@ -71,7 +71,7 @@ EvaluateXPathを利用した抽出方法は、データフロー作成時に説�
 **表 1: 乗換データから抽出するXML属性**
 
 |属性名|型|コメント|
-|------|--|------|
+|-----|----|------|
 |id|string|Vehicle ID|
 |time|int64|Observation timestamp|
 |lat|float64|Latitude (degrees)|
@@ -85,7 +85,7 @@ RouteOnAttribute、AttributesToJSON、PutFileプロセッサを利用して表2�
 **表 2: その他のデータフロー要件**
 
 |パラメータ|値|
-|---------|--|
+|---------|----|
 |Input Directory|/tmp/nifi/input|
 |Output Directory|/tmp/nifi/output/filtered_transitLoc_data|
 |File Format|JSON|
@@ -196,7 +196,7 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 **表 3**: 更新するGetfileのプロパティ
 
 |プロパティ|値|
-|---------|--|
+|---------|----|
 |Input Directory|/tmp/nifi/input|
 |Keep Source File|true|
 
@@ -219,7 +219,7 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 **表 4**: 更新するUnpackContentプロパティの値
 
 |プロパティ|値|
-|---------|--|
+|---------|----|
 |Packaging Format|zip|
 
 **Packaging Format** ファイル作成時に利用された圧縮形式を指定します。
@@ -228,7 +228,7 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 
 **画像 4**: UnpackContent Configuration Property Tab Window
 
-2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**と**original**をチェックし、**Apply**をクリクします。
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**と**original**をチェックし、**Apply**をクリックします。
 
 3. **UnpackContent**を**ControlRate**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
 
@@ -240,8 +240,22 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 **表 5**: 更新するControlRateプロパティの値
 
 |プロパティ|値|
-|---------|--|
-|Packaging Format|zip|
+|---------|----|
+|Rate Control Criteria|flowfile count|
+|Maximum Rate|1|
+|Time Duration|6 second|
+
+**Rate Control Criteria** 転送する前にフローファイルの数をカウントするようにします。
+**Maximum Rate** 一度に1フローファイルずつ転送するようにします。
+**Time Duration** 6秒ごとに1フローファイルだけこのプロセッサから転送されるようにします。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/controlRate_config_property_tab_window.png)
+
+**画像 5**: ControlRate Configuration Property Tab Window
+
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+
+3. **ControlRate**を**EvaluateXPath**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
 
 
 ## Step 3: 重要属性抽出データフローセクションの作成
