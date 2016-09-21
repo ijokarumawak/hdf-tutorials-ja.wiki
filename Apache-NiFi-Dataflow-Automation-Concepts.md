@@ -135,3 +135,7 @@ NiFiを利用した興味深いユースケースの記事:
 - [CREDIT CARD FRAUD PREVENTION ON A CONNECTED DATA PLATFORM](http://hortonworks.com/blog/credit-card-fraud-prevention-on-a-connected-data-platform/)
 - [QUALCOMM, HORTONWORKS SHOWCASE CONNECTED CAR PLATFORM AT TU-AUTOMOTIVE DETROIT](http://hortonworks.com/blog/qualcomm-hortonworks-showcase-connected-car-platform-tu-automotive-detroit/)
 - [CYBERSECURITY: CONCEPTUAL ARCHITECTURE FOR ANALYTIC RESPONSE](http://hortonworks.com/blog/cybersecurity-conceptual-architecture-for-analytic-response/)
+
+---
+
+[前へ](Learning-the-Ropes-of-Apache-NiFi) | [次へ](Ropes-of-Apache-NiFi%3A-Tutorial-0)
