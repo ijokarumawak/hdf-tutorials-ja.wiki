@@ -148,6 +148,16 @@ Traffic XMLシミュレータを利用してNiFiが生成したデータをNextB
 このワーニングメッセージは、プロセッサがデータを取得するディレクトリパスを指定する必要があり、リレーションシップを確立するコネクションが必要であることを示しています。
 各プロセッサには各々のアラートメッセージがあります。すべてのワーニングメッセージを除去し、実行可能なデータフローとするために各プロセッサを設定し、接続しましょう。
 
+1.4 プロセッサを設定し接続する
+
+いくつかのプロセッサを追加しました、これらのプロセッサを**Configure Processor**ウィンドウで設定します。ウィンドウには4つのタブ: **Settings, Scheduling, Properties, Comments**があります。
+主にPropertiesタブで、プロセッサが正しく動作するために必要な情報を設定することになります。
+太字で表示されているプロパティはプロセッサを正しく設定するために必須のプロパティです。
+特定のプロパティの詳細情報は、プロパティ名の隣に表示されている![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/question_mark_symbol_properties_config_iot.png)ヘルプアイコン上にマウスをホバリングすると、プロパティの説明が表示されます。
+各プロセッサを設定すると同時に、各プロセッサをリレーションシップで接続し、データフローを完成させましょう。
+
+プロセッサの設定、接続について詳しく知るには、[Hortonworks Apache NiFi User Guide](http://docs.hortonworks.com/HDPDocuments/HDF1/HDF-1.2.0.1/bk_UserGuide/content/ch_UserGuide.html)のBuilding a DataFlow: section 6.2, 6.5を参照してください。
+
 
 
 ## Step 2: XMLシミュレータデータフローセクションの作成
