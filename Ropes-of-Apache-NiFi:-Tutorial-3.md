@@ -49,7 +49,50 @@ http://webservices.nextbus.com/service/publicXMLFeed?command=vehicleLocations&a=
 
 ## Step 1: NextBus Live Streamをデータフローに追加する
 
+### GetHTTP
 
+1. GetFile、UnpackContent、COntrolRateプロセッサを削除します。これらをGetHTTPプロセッサで置き換えます。
+
+2. **GetHTTP**プロセッサをドラッグし、以前の3つのプロセッサがあった場所に配置します。
+GetHTTPをSplitXMLの上にあるEvaluateXPathプロセッサに接続します。
+Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、Applyをクリックします。
+
+3. GetHTTPのプロパティ設定タブを表示します。
+Nextbus XMLライブフィードURLをプロパティ値にコピー&ペーストしましょう。
+**表1**に示すプロパティを設定します。
+
+**表1**: 設定するGetHTTPプロパティの値
+
+|プロパティ|値|
+|----|----|
+|URL|http://webservices.nextbus.com/service/publicXMLFeed?command=vehicleLocations&a=sf-muni&r=M&t=0|
+|Filename|vehicleLoc_SF_OceanView_${now():format("HHmmssSSS")}.xml|
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab3-ingest-nextbus-live-stream-nifi-lab-series/getHTTP_liveStream_config_property_tab_window.png)
+
+4. 各プロパティが設定できました。
+**Settings**タブを表示し、**Run Schedule**を0 secから`1 sec`に変更します、このプロセッサは1秒ごとにタスクを実行します。
+過度なシステムリソースの利用を避けることができます。
+
+5. **Settings**タブを開き、プロセッサの名前をGetHTTPから`IngestVehicleLoc_SF_OceanView`に変更します。
+**Apply**ボタンをクリックします。
+
+### 地理情報エンリッチメントセクションのPutFileを変更する
+
+1. PutFileの**Properties**設定タブを開きます。
+Directoryプロパティの値を以前の値から**表2**の値に変更します。
+
+**表2**: 更新するPutFileのプロパティ
+
+|プロパティ|値|
+|----|----|
+|Directory|/tmp/nifi/output/nearby_neighborhoods_liveStream|
+
+NextBusライブストリームから受信するリアルタイムデータ用に**Directory**を新しい場所に変更します。
+
+![[](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab3-ingest-nextbus-live-stream-nifi-lab-series/modify_putFile_in_geo_enrich_section.png)
+
+2. **Apply**をクリックします。
 
 ## Step 2: NiFiデータフローを実行する
 
