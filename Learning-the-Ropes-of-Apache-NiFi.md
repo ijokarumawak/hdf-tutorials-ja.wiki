@@ -36,13 +36,13 @@ NiFiはデータの取得、シンプルなイベントプロセッシング、�
 
 本チュートリアルは四部構成となっています:
 
-**[チュートリアル 0](Ropes-of-Apache-NiFi:-Tutorial-0)** - NiFi実行環境について学習します。Hortonworks Sandbox、もしくはお使いのローカルマシン上でNiFiを起動します。
+**[チュートリアル 0](Ropes-of-Apache-NiFi%3A-Tutorial-0)** - NiFi実行環境について学習します。Hortonworks Sandbox、もしくはお使いのローカルマシン上でNiFiを起動します。
 
-**[チュートリアル 1](Ropes-of-Apache-NiFi:-Tutorial-1)** - NiFi UIを開き、機能を確認します。11のプロセッサを追加、設定し、データフローを作成します。位置情報XMLシミュレータからデータを取込、位置詳細属性をフローファイルから抽出し、属性をJSONファイルへと変換します。データフローを実行し、ターミナルから結果を確認します。
+**[チュートリアル 1](Ropes-of-Apache-NiFi%3A-Tutorial-1)** - NiFi UIを開き、機能を確認します。11のプロセッサを追加、設定し、データフローを作成します。位置情報XMLシミュレータからデータを取込、位置詳細属性をフローファイルから抽出し、属性をJSONファイルへと変換します。データフローを実行し、ターミナルから結果を確認します。
 
-**[チュートリアル 2](Ropes-of-Apache-NiFi:-Tutorial-2)** - データフローに地理位置情報を付与します; Google Places Nearby APIをデータフローに追加し、車両位置付近の情報を取得します。
+**[チュートリアル 2](Ropes-of-Apache-NiFi%3A-Tutorial-2)** - データフローに地理位置情報を付与します; Google Places Nearby APIをデータフローに追加し、車両位置付近の情報を取得します。
 
-**[チュートリアル 3](Ropes-of-Apache-NiFi:-Tutorial-3)** - San Francisco MUNI agencyのNextBussライブストリームデータを取り込みます。
+**[チュートリアル 3](Ropes-of-Apache-NiFi%3A-Tutorial-3)** - San Francisco MUNI agencyのNextBussライブストリームデータを取り込みます。
 
 各チュートリアルには手順ごとの説明があり、関連する作業をしていくことで、ゴールまで到達できます。各チュートリアル用のデータフローテンプレートを確認に利用することもできます。各チュートリアルは前工程をベースとしています。
 
@@ -52,4 +52,4 @@ NiFiはデータの取得、シンプルなイベントプロセッシング、�
 
 手助けが必要な際や、チュートリアルに関する質問は、まずFind Answeresボタンをクリックし、質問に対するHCCでの既存の回答を確認してください。回答が見つからない場合は新規のHCC問い合わせをAsk Questionsをクリックして作成してください。
 
-[次へ](Ropes-of-Apache-NiFi:-Tutorial-0)
+[次へ](Apache-NiFi-Dataflow-Automation-Concepts)
