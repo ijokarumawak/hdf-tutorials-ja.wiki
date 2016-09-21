@@ -259,7 +259,169 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 
 
 ## Step 3: 重要属性抽出データフローセクションの作成
+
+### 3.1 EvaluateXPath
+
+1. プロセッサ設定の**Properties**タブを開きます。表6に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
+
+
+**表 6**: 更新するControlRateプロパティの値
+
+|プロパティ|値|
+|---------|----|
+|Rate Control Criteria|flowfile count|
+|Maximum Rate|1|
+|Time Duration|6 second|
+
+**XXX** 
+
+![]()
+
+**画像 6**:  Configuration Property Tab Window
+
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+
+3. **ControlRate**を**EvaluateXPath**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
+
+### 3.2 SplitXML
+
+### 3.3 UpdateAttribute
+
+1. プロセッサ設定の**Properties**タブを開きます。表7に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
+
+
+**表 7**: 更新するControlRateプロパティの値
+
+|プロパティ|値|
+|---------|----|
+|Rate Control Criteria|flowfile count|
+|Maximum Rate|1|
+|Time Duration|6 second|
+
+**XXX** 
+
+![]()
+
+**画像 7**:  Configuration Property Tab Window
+
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+
+### 3.4 EvaluateXPath
+
+1. プロセッサ設定の**Properties**タブを開きます。表8に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
+
+
+**表 8**: 更新するControlRateプロパティの値
+
+|プロパティ|値|
+|---------|----|
+|Rate Control Criteria|flowfile count|
+|Maximum Rate|1|
+|Time Duration|6 second|
+
+**XXX** 
+
+![]()
+
+**画像 8**:  Configuration Property Tab Window
+
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+
+3. **ControlRate**を**EvaluateXPath**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
+
+
 ## Step 4: フィルタ&JSON変換データフローセクションの作成
+
+### 4.1 RouteOnAttribute
+
+1. プロセッサ設定の**Properties**タブを開きます。表9に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
+
+
+**表 9**: 更新するControlRateプロパティの値
+
+|プロパティ|値|
+|---------|----|
+|Rate Control Criteria|flowfile count|
+|Maximum Rate|1|
+|Time Duration|6 second|
+
+**XXX** 
+
+![]()
+
+**画像 9**:  Configuration Property Tab Window
+
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+
+3. **ControlRate**を**EvaluateXPath**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
+
+### 4.2 AttributesToJSON
+
+1. プロセッサ設定の**Properties**タブを開きます。表10に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
+
+
+**表 10**: 更新するControlRateプロパティの値
+
+|プロパティ|値|
+|---------|----|
+|Rate Control Criteria|flowfile count|
+|Maximum Rate|1|
+|Time Duration|6 second|
+
+**XXX** 
+
+![]()
+
+**画像 10**:  Configuration Property Tab Window
+
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+
+3. **ControlRate**を**EvaluateXPath**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
+
+### 4.3 MergeContent
+
+1. プロセッサ設定の**Properties**タブを開きます。表11に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
+
+
+**表 11**: 更新するControlRateプロパティの値
+
+|プロパティ|値|
+|---------|----|
+|Rate Control Criteria|flowfile count|
+|Maximum Rate|1|
+|Time Duration|6 second|
+
+**XXX** 
+
+![]()
+
+**画像 6**:  Configuration Property Tab Window
+
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+
+3. **ControlRate**を**EvaluateXPath**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
+
+### 4.4 PutFile
+
+1. プロセッサ設定の**Properties**タブを開きます。表12に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
+
+
+**表 12**: 更新するControlRateプロパティの値
+
+|プロパティ|値|
+|---------|----|
+|Rate Control Criteria|flowfile count|
+|Maximum Rate|1|
+|Time Duration|6 second|
+
+**XXX** 
+
+![]()
+
+**画像 12**:  Configuration Property Tab Window
+
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+
 ## Step 5: NiFiデータフローの実行
 ## まとめ
 ## 付録 A: NiFiデータフローレビュー
