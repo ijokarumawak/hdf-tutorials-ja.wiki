@@ -6,7 +6,7 @@
 
 ## 事前準備
 
-- [Apache NiFiの定石を学ぶ](Learning-the-Ropes-of-Apache-NiFi)を完了していること
+- [Apache NiFiの慣例を学ぶ](Learning-the-Ropes-of-Apache-NiFi)を完了していること
 - [Hortonworks Sandbox](http://hortonworks.com/products/sandbox/)をダウンロードしインストール(Option 1のStep 2で必要)。
 - Windowsユーザは、チュートリアル中のLinuxターミナルコマンド実行用に[Git Bash](https://openhatch.org/missions/windows-setup/install-git-bash)が必要。
 - MacまたはLinuxの場合、`sandbox.hortonworks.com`を`/private/etc/hosts`ファイルに追記する
