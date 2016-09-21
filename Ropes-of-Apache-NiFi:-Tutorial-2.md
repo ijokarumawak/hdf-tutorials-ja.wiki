@@ -111,7 +111,7 @@ https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${Latitude
 1. InvokeHTTPプロセッサをNiFiのグラフに追加します。チュートリアル1の**RouteOnAttribute**を**InvokeHTTP**に接続します。
 Create Connectionウィンドウが表示されたら、**Filter Attributes**がチェックされていることを確認し、されていなければチェックして、**Add**をクリックします。
 
-2. InvokeHTTPプロパティ設定タブで**表1**に示すプロパティを設定します。
+2. InvokeHTTPのプロパティ設定タブで**表1**に示すプロパティを設定します。
 
 **表1**: 設定するInvokeHTTPプロパティの値
 
@@ -129,21 +129,27 @@ locationパラメータには２つのNiFiエクスプレッションを利用�
 Auto terminate relationshipsにある**Failure、No Retry、Original、Retry**をチェックします。
 **Apply**ボタンをクリックします。
 
-### EvaluateJSONPath
+### EvaluateJsonPath
 
-1. EvaluateJSONPathプロセッサをNiFiのグラフに追加します。**InvokeHTTP**を**EvaluateJSONPath**に接続します。
+1. EvaluateJSONPathプロセッサをNiFiのグラフに追加します。**InvokeHTTP**を**EvaluateJsonPath**に接続します。
 Create Connectionウィンドウが表示されたら、**Response**がチェックされていることを確認し、Applyをクリックします。
 
-2. InvokeHTTPプロパティ設定タブで**表2**に示すプロパティを設定します。
+2. EvaluateJsonPathのプロパティ設定タブで**表2**に示すプロパティを設定します。
+注: `city`と`neighborhoods_nearby`を**New property**ボタンをクリックして追加し、それぞれの値をプロパティタブで入力します。
 
-**表2**: 設定するInvokeHTTPプロパティの値
+**表2**: 設定するEvaluateJsonPathプロパティの値
 
 |プロパティ|値|
 |----|----|
+|Destination|flowfile-attribute|
+|Return Type|json|
+|city|$.results[0].vicinity|
+|neighborhoods_nearby|$.results[*].name|
 
-- **** 
+- **Destination** JSON Path式の結果をフローファイルの属性に保存します。
+- **2つのユーザ定義属性** それぞれ次のプロセッサのNiFiエクスプレッション言語のフィルタ条件で利用する値を保持します。
 
-![]()
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab2-geo-location-enrichment-nifi-lab-series/evaluateJsonPath_config_property_tab_window.png)
 
 3. **Settings**タブを表示します。
 Auto terminate relationshipsにある**unmatched, failure**をチェックします。
@@ -154,19 +160,20 @@ Auto terminate relationshipsにある**unmatched, failure**をチェックしま
 1. RouteOnAttributeプロセッサをNiFiのグラフに追加します。**EvaluateJsonPath**を**RouteOnAttribute**に接続します。
 Create Connectionウィンドウが表示されたら、**matched**がチェックされていることを確認し、Applyをクリックします。
 
-2. InvokeHTTPプロパティ設定タブで**表3**に示すプロパティを設定します。
+2. RouteOnAttributeのプロパティ設定タブで**New property**ボタンをクリックし、`RouteNearbyNeighborhoods`を追加し、**表3**に示すNiFiエクスプレッションの値を設定します。
 
-**表3**: 設定するInvokeHTTPプロパティの値
+**表3**: 新しいRouteOnAttributeプロパティの値を追加
 
 |プロパティ|値|
 |----|----|
+|RouteNearbyNeighborhoods|${city:isEmpty():not():and(${neighborhoods_nearby:isEmpty():not()})}|
 
-- **** 
+- **RouteNearbyNeighborhoods** JSONパス式で取得したフローファイルの属性値を利用し、いずれかの属性値が空のフローファイルをフィルタアウトします。そうでなければ、フローファイルを後続のプロセッサへ渡します。
 
-![]()
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab2-geo-location-enrichment-nifi-lab-series/routeOnAttribute_geoEnrich_config_property_tab_window.png)
 
-3. **Settings**タブを表示します。
-Auto terminate relationshipsにある**unmatched, failure**をチェックします。
+3. **Settings**タブを表示し、名前をROuteOnAttributeから`RouteNearbyNeighborhoods`に変更します。
+Auto terminate relationshipsにある**unmatched**をチェックします。
 **Apply**ボタンをクリックします。
 
 
