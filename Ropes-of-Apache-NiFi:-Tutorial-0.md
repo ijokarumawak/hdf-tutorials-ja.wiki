@@ -38,7 +38,7 @@ echo '{Host-Name} sandbox.hortonworks.com' | tee -a /c/Windows/System32/Drivers/
 - Step 4: Sandbox上でNiFiを起動する
   - 4.1 VirtualBox GUIからポートをフォワードする
   - 4.2 Azure GUIからポートをフォワードする
-- Step 4: ローカルマシン上でNiFiを起動する
+- Step 5: ローカルマシン上でNiFiを起動する
 - まとめ
 
 
@@ -223,7 +223,48 @@ viエディタを終了するには、`esc`を押し、`:wq`と入力し、フ�
 これで、nifi.properties設定ファイルが更新されました、VMはポート**9090**をリスンしていないので、NiFiをブラウザでロードできません。新しいNiFiポートをポートフォワードします。VirtualBox Sandboxを利用している方は、セクション 4.1を、Azure Sandboxを利用している方は、セクション4.2を参照してください。
 
 ### 4.1 VirtualBox GUIからポートをフォワードする
+
+1. VirtualBox Managerを開きます
+
+2. 起動中のHortonworks Sandboxを右クリックし、**settings**を選択します
+
+3. **Network**タブを表示します
+
+**Port Forwarding**と記載のボタンをクリックします。NiFiのエントリを以下の値で上書きします:
+
+
+|Name|Protocol|Host IP|Host Port|Guest IP|Guest Port|
+|----|--------|-------|---------|--------|----------|
+|NiFi|TCP|127.0.0.1|9090|  |9090|
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab0-download-install-start-nifi/port_forward_nifi_iot.png)
+
+4. NiFiを`http://sandbox.hortonworks.com:9090/nifi/`で開きます。1, 2分NiFiのロードを待ちます。
+
+> 注: `sandbox.hortonworks.com`エイリアスを`/etc/hosts`に設定していない場合、`http://localhost:9090/nifi`のURLも試してください。
+
 ### 4.2 Azure GUIからポートをフォワードする
-### Step 4: ローカルマシン上でNiFiを起動する
+
+1. Azure Sandboxを開きます
+
+2. **シールド**アイコンのSandboxをクリックします。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab0-download-install-start-nifi/shield-icon-security-inbound.png)
+
+3. **Settings**にある、**General**セクションの、**Inbound Security Rules**をクリックします。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab0-download-install-start-nifi/inbound-security-rule.png)
+
+4. **NiFi**へスクロールし、行をクリックします。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab0-download-install-start-nifi/list-nifi-port.png)
+
+5. **Destination Port Range**が9090であることを確認します、違う場合は変更します。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab0-download-install-start-nifi/change-nifi-port.png)
+
+6. `http://sandbox.hortonworks.com:9090/nifi/`でNiFiを開きます。1、2分NiFiのロードを待ちます。
+
+### Step 5: ローカルマシン上でNiFiを起動する
 ### まとめ
 
