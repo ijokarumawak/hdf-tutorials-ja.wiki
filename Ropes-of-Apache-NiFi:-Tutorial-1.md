@@ -200,6 +200,7 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 |Input Directory|/tmp/nifi/input|
 |Keep Source File|true|
 
+
 - **Input Directory** データフローへと取り込むデータの場所
 - **Keep Source File** ディレクトリ内のソースファイルをデータ取り込み後も残すか否か
 
@@ -211,11 +212,11 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 
 4. 必須の項目を更新したので、**Apply**をクリックします。**GetFile**から矢印のアイコンを**UnpackContent**プロセッサにドラッグして接続します。Create Connectionウィンドウが表示されたら、**success**のチェックボックスがチェックされていることを確認してください。チェックされていない場合はチェックし、Addをクリックします。
 
-2.2 UnpackContent
+### 2.2 UnpackContent
 
 1. プロセッサ設定の**Properties**タブを開きます。表4に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
 
-**表 4**: 更新するUnpackContentPropertyの値
+**表 4**: 更新するUnpackContentプロパティの値
 
 |プロパティ|値|
 |---------|--|
@@ -231,9 +232,16 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 
 3. **UnpackContent**を**ControlRate**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
 
-2.3 ControlRate
+### 2.3 ControlRate
+
+1. プロセッサ設定の**Properties**タブを開きます。表5に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
 
 
+**表 5**: 更新するControlRateプロパティの値
+
+|プロパティ|値|
+|---------|--|
+|Packaging Format|zip|
 
 
 ## Step 3: 重要属性抽出データフローセクションの作成
