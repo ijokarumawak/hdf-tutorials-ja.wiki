@@ -244,5 +244,29 @@ Auto terminate relationshipsにある**success**をチェックします。
 
 
 ## Step 3: NiFiデータフローの実行
+
+地理的位置情報エンリッチメントデータフローセクションを前チュートリアルのデータフローに追加しました。
+データフローを実行し、期待する結果が得られているか、出力ディレクトリを確認してみましょう。
+
+1. actionsツールバーにある、スタートボタン![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/start_button_nifi_iot.png)をクリックします。以下のような画面になります:
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab2-geo-location-enrichment-nifi-lab-series/running_dataflow_lab2_geoEnrich.png)
+
+2. 期待するディレクトリにデータが書き込まれたかチェックします、ターミナルを開いてください。
+Sandboxを利用している場合はSandboxにSSHで接続します、そうでない場合はローカルマシン上の出力ディレクトリに移動します。
+PutFileプロセッサで指定したディレクトリに移動します。
+ファイルを一覧表示し、直近で作成したファイルの一つを開き、地理的付近情報エンリッチメントデータの出力を確認します。
+チュートリアルの出力ディレクトリは:`/tmp/nifi/output/nearby_neighborhoods_search`になっています。
+
+```
+cd /tmp/nifi/output/nearby_neighborhoods_search
+ls
+vi 38997303004413
+```
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab2-geo-location-enrichment-nifi-lab-series/output_geoEnrich_nearby_neighborhoods_data.png)
+
 ## まとめ
+
+
 ## さらに理解を深めるために
