@@ -511,4 +511,28 @@ XMLメッセージを複数のフローファイルに分割し、各フロー�
 すべてのXPath式の結果を保持するかどうかでフローファイルをルーティングし、入力属性をJSON形式でフローファイルのコンテンツとし、フローファイルのコンテンツをマージして単一のフローファイルとし、フローファイルのコンテンツをローカルファイルシステムに直接書き出します。
 
 ## 付録 B: プロセッサグループのラベル作成
+
+NiFiデータフローが成長すると、巨大なデータ処理パイプラインとなります。
+巨大なデータフローでは、特定のデータフローセクションがデータに対して行うアクションを理解するのが難しくなります。
+データフローの様々なフェーズを理解しやすくするためにラベルを利用すると良いでしょう。
+
+データフローの第一フェーズで起こるアクションを表すラベルを作成しましょう。
+
+1. componentsツールバーにあるラベルアイコン![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/label_icon_lab1.png)をキャンバスにドラッグし、右隅をホバリングすると矢印が現れます、先端をクリックしてプロセッサのグループを囲うようにドラッグします。
+
+2. ラベルを右クリックし、configureをクリックします。ラベル設定ウィンドウが表示されます。
+Label Valueフィールドをクリックし、`Generate Vehicle Location XML Simulator`をデータフローの第一フェーズの名とします。
+フォントサイズを`18px`に指定します。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/label_first_phase_dataflow_lab1.png)
+
+本チュートリアルのデータフローと同様のラベルを作成したい場合、Step 5のデータフロー画像を参考にしてください。
+データフローの各フェーズのラベルも自由に作成してみてください。
+
 ## より理解を深めるために
+
+- [Apache NiFi](http://hortonworks.com/apache/nifi/)
+- [Hortonworks DataFlow Documentation](http://docs.hortonworks.com/HDPDocuments/HDF1/HDF-1.2/bk_UserGuide/content/index.html)
+- [NiFi Expression Language Guide](https://nifi.apache.org/docs/nifi-docs/html/expression-language-guide.html)
+- [XPath Expression Tutorial](http://www.w3schools.com/xsl/xpath_intro.asp)
+- [JSON Tutorial](http://www.w3schools.com/json/)
