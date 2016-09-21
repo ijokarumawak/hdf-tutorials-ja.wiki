@@ -293,47 +293,50 @@ cp ~/Downloads/trafficLocs_data_for_simulator.zip /tmp/nifi/input
 
 ### 3.3 UpdateAttribute
 
-1. プロセッサ設定の**Properties**タブを開きます。表7に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
+1. **New property**ボタンをクリックし、NiFiエクスプレッション用に新規のダイナミックプロパティを追加します。
+以下の表のプロパティ名と値をプロパティタブから追加してください:
 
-
-**表 7**: 更新するControlRateプロパティの値
+**表 7**: 追加するUpdateAttributeプロパティの値
 
 |プロパティ|値|
 |---------|----|
-|Rate Control Criteria|flowfile count|
-|Maximum Rate|1|
-|Time Duration|6 second|
+|filename|${UUID()}|
 
-**XXX** 
+**filename** 各フローファイルにユニークな識別子を付与します
 
-![]()
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/updateAttribute_config_property_tab_window.png)
 
-**画像 7**:  Configuration Property Tab Window
+**画像 7**: UpdateAttribute Configuration Property Tab Window
 
-2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+2. **UpdateAttribute**を**EvaluateXPath**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
 
 ### 3.4 EvaluateXPath
 
-1. プロセッサ設定の**Properties**タブを開きます。表8に示すプロパティを追加します、すでに値が設定されている場合は上書きしてください。
+1. プロセッサ設定の**Properties**タブを開きます。表8に示すプロパティを設定します、すでに値が設定されている場合は上書きしてください。
+表8のその他のプロパティは**New property**ボタンをクリックして、XPath式用のダイナミックプロパティを追加します。
+下記表の次のプロパティ名と値をプロパティタブから追加してください:
 
-
-**表 8**: 更新するControlRateプロパティの値
+**表 8**: 更新するEvaluateXPathプロパティの値
 
 |プロパティ|値|
 |---------|----|
-|Rate Control Criteria|flowfile count|
-|Maximum Rate|1|
-|Time Duration|6 second|
+|Destination|flowfile-attribute|
+|Direction_of_Travel|//vehicle/@dirTag|
+|Latitude|//vehicle/@lat|
+|Longitude|//vehicle/@lon|
+|Vehicle_ID|//vehicle/@id|
+|Vehicle_Speed|//vehicle/@speedKmHr|
 
-**XXX** 
+**Destination** XPath式の結果をフローファイルの属性に保存するため、flowfile-attributeを設定します。 
+**5つのユーザ定義属性** 次のプロセッサでNiFiエクスプレッションフィルタリングの条件に利用する値を保持します。
 
-![]()
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/evaluateXPath_extract_splitFlowFiles_config_property_tab.png)
 
-**画像 8**:  Configuration Property Tab Window
+**画像 8**: EvaluateXPath Configuration Property Tab Window
 
-2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**をチェックし、**Apply**をクリックします。
+2. プロセッサ設定の**Settings**タブを表示し、Auto terminate relationshipsにある**failure**と**unmatched**をチェックし、**Apply**をクリックします。
 
-3. **ControlRate**を**EvaluateXPath**に接続します。Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
+3. **EvaluateXPath**を**RouteOnAttribute**に接続します。Create Connectionウィンドウが表示されたら、**matched**がチェックされていることを確認し、されていない場合はチェックして、Addをクリックします。
 
 
 ## Step 4: フィルタ&JSON変換データフローセクションの作成
