@@ -165,9 +165,63 @@ HDF TAR.GZファイルのパス、Sandboxホスト名、sshポート番号、HDF
 
 ### Step 3: NiFiをダウンロードし、ローカルマシン上にインストールする (Option 2)
 
-- 1. ブラウザを開きます。
+- 1. ブラウザを開きます。[HDF Downloads Page](http://hortonworks.com/downloads/)からNiFiをダウンロードします。２つのパッケージが選択できます: ひとつはLinux向けのHDF TAR.GZファイルで、もうひとつはよりWindows向けのZIPファイルです。Macはどちらでも構いません。チュートリアルでは、Macにzipファイルをダウンロードします:
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab0-download-install-start-nifi/download-hdf-learn-ropes-nifi.png)
+
+- 2. ダウンロードしたNiFiは、圧縮形式です。NiFiをインストールするには、圧縮されたファイルから、アプリケーションを起動したい場所へと、ファイルを展開します。チュートリアルでは、解凍したHDFフォルダを`Applications`フォルダへ移動します。
+
+以下の画像はダウンロードしたNiFiと、Applicationsフォルダへインストールしたものを示しています:
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab0-download-install-start-nifi/download_install_nifi.png)
 
 ### Step 4: Sandbox上でNiFiを起動する
+
+Hortonworks SandboxにNiFiをダウンロードしてインストールした場合、次の手順でNiFiを起動します。ローカルマシン上でNiFiを起動する場合の手順はStep 5を参照してください。
+
+このチュートリアルでは、NiFiをバックグラウンドで起動します。
+
+- 1. ターミナル(Mac, Linux)、またはgit bash(Windows)を開きます。Hortonworks SandboxへSSH接続します:
+
+```
+ssh root@127.0.0.1 -p 2222
+```
+
+- 2. `bin`ディレクトリに下記コマンドで移動します:
+
+```
+cd hdf/HDF-1.2.0.1-1/nifi/bin
+```
+
+- 3. `nifi.sh`スクリプトでNiFiを起動します:
+
+```
+./nifi.sh start
+```
+
+> 注: NiFiを停止するには`./nifi.sh stop`を実行します。
+
+NiFiデータフローを`http://sandbox.hortonworks.com:9090/nifi/`で開き、NiFiの起動を確認します。NiFiのロード完了まで1分ほど待ちます。NiFiのHTMLインタフェースがロードされない場合、nifi.propertiesファイルの次の値を確認しましょう、**nifi.web.http.port=9090**。
+
+- 4. **conf**フォルダに移動し、nifi.propertiesをviエディタで開きます。
+
+```
+cd ../conf
+vi nifi.properties
+```
+
+- 5. `/nifi.web.http.port`と入力し、エンターを押します。nifi.web.http.portの値が下記のように、`6434`であることを確認しましょう、違う場合は値を変更します:
+
+> TODO: Documentation Error??
+
+```
+nifi.web.http.port=9090
+
+```
+
+viエディタを終了するには、`esc`を押し、`:wq`と入力し、ファイルを保存します。
+これで、nifi.properties設定ファイルが更新されました、VMはポート**9090**をリスンしていないので、NiFiをブラウザでロードできません。新しいNiFiポートをポートフォワードします。VirtualBox Sandboxを利用している方は、セクション 4.1を、Azure Sandboxを利用している方は、セクション4.2を参照してください。
+
 ### 4.1 VirtualBox GUIからポートをフォワードする
 ### 4.2 Azure GUIからポートをフォワードする
 ### Step 4: ローカルマシン上でNiFiを起動する
