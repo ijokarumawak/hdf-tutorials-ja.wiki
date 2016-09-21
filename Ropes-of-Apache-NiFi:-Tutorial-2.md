@@ -268,5 +268,15 @@ vi 38997303004413
 
 ## まとめ
 
+おめでとうございます！
+データフローの地理的エンリッチメントセクションでは、InvokeHTTPを利用し、Google Places Search APIを利用した近隣の地理的位置情報にアクセスする方法を学習しました。
+URL内の緯度軽度が新しいフローファイルがプロセッサに渡るたびに変わるように、NiFiエクスプレッションの変数をInvokeHTTPのRemoteURLプロパティに追加しました。
+EvaluateXPathに似た、JSONエクスプレッションを利用してJSONの要素(neighborhoods_nearby, city)を抽出する、EvaluateJsonPathの利用方法を学びました。
+これで、外部APIを利用してNiFiのデータフローをさらに拡張できるようになりました。
 
 ## さらに理解を深めるために
+
+- [Google Places API](https://developers.google.com/places/)
+- [HTTP Protocol Overview](http://code.tutsplus.com/tutorials/http-the-protocol-every-web-developer-must-know-part-1--net-31177)
+- [JSON Path Expressions](http://goessner.net/articles/JsonPath/index.html#e2)
+- [JSON Path Online Evaluator](http://jsonpath.com/)
