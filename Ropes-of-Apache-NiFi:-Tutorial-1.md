@@ -461,6 +461,35 @@ vi 22169558941607
 
 > 注: viエディタを終了するには`esc`を押し、`:q`を入力します。
 
+### NiFiデータ来歴でデータを確認する (オプション 2)
+
+データ来歴はNiFiの特徴的な機能で、フローファイルがデータフローを移動中でも、任意のプロセッサやコンポーネントからデータを確認できます。
+データ来歴はデータフロー内で起こり得る問題を解決するのに優れたツールです。
+このセクションでは、PutFileプロセッサのデータ来歴を確認してみましょう。
+
+1. PutFileプロセッサを右クリックします。`Data Provenance`を選択します。ドロップダウンメニューの4番目です。
+
+2. NiFiはデータ来歴イベントを検索します。ウィンドウにロードされたイベントのいずれかを選択します。
+イベントはプロセッサを通過したフローファイルであり、その時点のデータが確認できます。
+チュートリアルでは、![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/i_symbol_nifi_lab1.png)シンボルをクリックして、はじめのイベントを選択してみましょう。
+
+データ来歴ウィンドウが表示されます:
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/provenance_event_window_lab1.png)
+
+3. イベントを選択したら、データ来歴イベントダイアログウィンドウが表示されます。特定のイベントに関連する詳細、属性とコンテンツが表示されます。各タブを見てみましょう。
+`Content`タブを選択し、フローファイルから生成されたデータを閲覧します。
+NiFiではイベントのコンテンツをダウンロード、もしくは閲覧できます。
+**View**ボタンをクリックしてみましょう。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/provenance_content_tab_lab1.png)
+
+4. NiFiではデータを複数のフォーマットで閲覧できます。オリジナルのフォーマットで見てみましょう。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/event_content_view_window_lab1.png)
+
+期待通りの結果が得られましたか?
+
 ## まとめ
 ## 付録 A: NiFiデータフローレビュー
 ## 付録 B: プロセッサグループのラベル作成
