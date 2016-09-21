@@ -285,4 +285,6 @@ NiFiの起動方法は3つあります: NiFiをフォアグラウンド、また
 NiFiのダウンロード、インストール、起動方法も学びましたね。
 NiFiが起動したので、データフロー作成の準備が整いました。
 
+### さらに理解を深めるために
 
+NiFiの設定に関する詳細情報は、[System Administrator's Guide](http://docs.hortonworks.com/HDPDocuments/HDF1/HDF-1.2.0.1/bk_AdminGuide/content/index.html)をご参照ください。
