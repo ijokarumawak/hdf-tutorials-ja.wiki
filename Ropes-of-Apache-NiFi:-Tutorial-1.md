@@ -97,6 +97,45 @@ Traffic XMLシミュレータを利用してNiFiが生成したデータをNextB
 ![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/live_stream_sf_muni_nifi_learning_ropes.png)
 
 
+### 1.2 プロセッサの追加
+
+1. **components**ツールバーのプロセッサアイコン![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/processor_nifi_iot.png)をグラフへドラッグアンドドロップします。
+
+**Add Processor**ウィンドウが表示され、**プロセッサ一覧**、**タグクラウド**、**フィルタバー**の3つの方法で目的のプロセッサを探します
+
+- プロセッサ一覧: 約180のプロセッサがあります
+- タグクラウド: カテゴリで絞り込みます
+- フィルタバー: 目的のプロセッサを検索します
+
+2. **GetFile**プロセッサを選択すると、簡潔なプロセッサの機能の説明が表示されます。
+
+- **GetFile**はディレクトリ内の車両位置シミュレータデータファイルを取得します。
+
+**Add**ボタンをクリックし、プロセッサをグラフに追加します。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/add_processor_getfile_nifi-learn-ropes.png)
+
+3. **UnpackContent, ControlRate, EvaluateXPath, SplitXML, UpdateAttribute, EvaluateXPath, RouteOnAttribute, AttributesToJSON, MergeContent, PutFile**プロセッサをプロセッサアイコンを使って追加します。
+
+本データフローにおける各プロセッサの役割は以下のとおりです:
+
+- **UnpackContent** 交通シミュレータZipファイルからフローファイルのコンテンツを解凍します。
+- **ControlRate** 交通シミュレータを実行するプロセッサのフローファイルがフローへと転送されるレートを制御します。
+- **EvaluateXpath** 各フローファイルが返す車両位置データの最終更新タイムスタンプを抽出します。
+- **SplitXML** 親の子要素を複数のフローファイルに分割します。XMLファイル内に車両情報が子要素として含まれるので、各車両要素を個別に保存します。
+- **UpdateAttribute** 各フローファイルの名称属性を更新します。
+- **EvaluateXpath** 各フローファイルの車両要素から属性を抽出します: 車両ID、方向、緯度、軽度、速度
+- **RouteOnAttribute** 車両ID、速度、緯度、軽度、タイムスタンプ、方向がフィルタ条件に一致する場合のみ、フローファイルを後続のフローに流します。
+- **AttributesToJSON** フローファイルから属性を抽出し、JSON形式に変換することで、XMLから選択した属性のみのJSON形式を生成します。
+- **MergeContent** フローファイルの数をもとに、JSONフローファイルのグループをマージし、単一のフローファイルにまとめます。
+- **PutFile** フローファイルのコンテンツをローカルファイルシステム上の指定したディレクトリに書き込みます。
+
+前述の手順に従って、これらのプロセッサを追加します。次の画像のようになります:
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab1-build-nifi-dataflow/added_processors_nifi_part1.png)
+
+> 注: プロセッサに関する詳細情報を得るには、ExecuteProcessを右クリックし、**usage**を選択します。アプリケーション内にウィンドウが開き、プロセッサのドキュメンテーションが表示されます。また、プロセッサグループの背景として色付きのラベルを利用する方法は**付録 B**を参照してください。
+
 ## Step 2: XMLシミュレータデータフローセクションの作成
 ## Step 3: 重要属性抽出データフローセクションの作成
 ## Step 4: フィルタ&JSON変換データフローセクションの作成
