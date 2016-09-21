@@ -288,3 +288,7 @@ NiFiが起動したので、データフロー作成の準備が整いました�
 ### さらに理解を深めるために
 
 NiFiの設定に関する詳細情報は、[System Administrator's Guide](http://docs.hortonworks.com/HDPDocuments/HDF1/HDF-1.2.0.1/bk_AdminGuide/content/index.html)をご参照ください。
+
+---
+
+[前へ](Apache-NiFi-Dataflow-Automation-Concepts) | [次へ](Ropes-of-Apache-NiFi%3A-Tutorial-1)
