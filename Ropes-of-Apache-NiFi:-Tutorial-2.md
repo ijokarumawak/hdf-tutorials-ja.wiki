@@ -102,12 +102,133 @@ https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${Latitude
 
 ### 2.1 学習の目的: データフローに地理的エンリッチメントの追加
 
-- 地理的エンリッチメントAPIデータの取込、フィルタ、保存に利用するプロセッサを追加/設定/結合する
+- 地理的エンリッチメントAPIデータの取込、フィルタ、保存に利用するプロセッサを追加/設定/接続する
 - 問題が発生したら解決する
 - データフローを実行する
 
 ### InvokeHTTP
 
+1. InvokeHTTPプロセッサをNiFiのグラフに追加します。チュートリアル1の**RouteOnAttribute**を**InvokeHTTP**に接続します。
+Create Connectionウィンドウが表示されたら、**Filter Attributes**がチェックされていることを確認し、されていなければチェックして、**Add**をクリックします。
+
+2. InvokeHTTPプロパティ設定タブで**表1**に示すプロパティを設定します。
+
+**表1**: 設定するInvokeHTTPプロパティの値
+
+|プロパティ|値|
+|----|----|
+|Remote URL|https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${Latitude},${Longitude}&radius=500&type=neighborhood&key=AIzaSyDY3asGAq-ArtPl6J2v7kcO_YSRYrjTFug|
+
+- **Remote URL** 先程作成したGoogle Places APIを利用するHTTP URLに接続し、取得したデータをデータフローにフィードします。
+locationパラメータには２つのNiFiエクスプレッションを利用している点に注意してください。
+これは、このプロセッサに新しくフローファイルが渡ってくるたびに、これら２つの値は変化するためです。
+
+![](https://raw.githubusercontent.com/hortonworks/tutorials/hdp-2.5/assets/learning-ropes-nifi-lab-series/lab2-geo-location-enrichment-nifi-lab-series/invokeHTTP_config_property_tab_window.png)
+
+3. **Settings**タブを表示し、InvokeHTTPから`GoogleNearbySearchAPI`に名称を変更しましょう。
+Auto terminate relationshipsにある**Failure、No Retry、Original、Retry**をチェックします。
+**Apply**ボタンをクリックします。
+
+### EvaluateJSONPath
+
+1. EvaluateJSONPathプロセッサをNiFiのグラフに追加します。**InvokeHTTP**を**EvaluateJSONPath**に接続します。
+Create Connectionウィンドウが表示されたら、**Response**がチェックされていることを確認し、Applyをクリックします。
+
+2. InvokeHTTPプロパティ設定タブで**表2**に示すプロパティを設定します。
+
+**表2**: 設定するInvokeHTTPプロパティの値
+
+|プロパティ|値|
+|----|----|
+
+- **** 
+
+![]()
+
+3. **Settings**タブを表示します。
+Auto terminate relationshipsにある**unmatched, failure**をチェックします。
+**Apply**ボタンをクリックします。
+
+### RouteOnAttribute
+
+1. RouteOnAttributeプロセッサをNiFiのグラフに追加します。**EvaluateJsonPath**を**RouteOnAttribute**に接続します。
+Create Connectionウィンドウが表示されたら、**matched**がチェックされていることを確認し、Applyをクリックします。
+
+2. InvokeHTTPプロパティ設定タブで**表3**に示すプロパティを設定します。
+
+**表3**: 設定するInvokeHTTPプロパティの値
+
+|プロパティ|値|
+|----|----|
+
+- **** 
+
+![]()
+
+3. **Settings**タブを表示します。
+Auto terminate relationshipsにある**unmatched, failure**をチェックします。
+**Apply**ボタンをクリックします。
+
+
+### AttributesToJson
+
+1. AttributesToJsonプロセッサをNiFiのグラフに追加します。**RouteOnAttribute**を**AttributesToJson**に接続します。
+Create Connectionウィンドウが表示されたら、**Response**がチェックされていることを確認し、Applyをクリックします。
+
+2. InvokeHTTPプロパティ設定タブで**表4**に示すプロパティを設定します。
+
+**表4**: 設定するInvokeHTTPプロパティの値
+
+|プロパティ|値|
+|----|----|
+
+- **** 
+
+![]()
+
+3. **Settings**タブを表示します。
+Auto terminate relationshipsにある**unmatched, failure**をチェックします。
+**Apply**ボタンをクリックします。
+
+### MergeContent
+
+1. MergeContentプロセッサをNiFiのグラフに追加します。**AttributesToJson**を**MergeContent**に接続します。
+Create Connectionウィンドウが表示されたら、**success**がチェックされていることを確認し、Applyをクリックします。
+
+2. InvokeHTTPプロパティ設定タブで**表5**に示すプロパティを設定します。
+
+**表5**: 設定するInvokeHTTPプロパティの値
+
+|プロパティ|値|
+|----|----|
+
+- **** 
+
+![]()
+
+3. **Settings**タブを表示します。
+Auto terminate relationshipsにある**unmatched, failure**をチェックします。
+**Apply**ボタンをクリックします。
+
+### PutFile
+
+1. PutFileプロセッサをNiFiのグラフに追加します。**MergeContent**を**PutFile**に接続します。
+Create Connectionウィンドウが表示されたら、**merged**がチェックされていることを確認し、Applyをクリックします。
+
+2. InvokeHTTPプロパティ設定タブで**表6**に示すプロパティを設定します。
+
+**表6**: 設定するInvokeHTTPプロパティの値
+
+|プロパティ|値|
+|----|----|
+
+- **** 
+
+![]()
+
+3. **Settings**タブを表示します。
+Auto terminate relationshipsにある**unmatched, failure**をチェックします。
+**Apply**ボタンをクリックします。
 
 
 ## Step 3: NiFiデータフローの実行
