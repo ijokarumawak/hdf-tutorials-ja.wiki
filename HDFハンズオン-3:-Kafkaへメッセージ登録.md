@@ -12,6 +12,8 @@ Reporting ProcessGroupを作成する
 
 以降の作業はReporting内で行います。
 
+![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/publish-kafka/flow.png)
+
 ConsumeKafka_0_10の設定
 
 | Property | Value |
@@ -22,6 +24,7 @@ ConsumeKafka_0_10の設定
 
 HTTP APIからReportingへデータ挿入
 
+![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/publish-kafka/http-api-to-reporting.png)
 
 
 Console Consumerで確認しながらテスト
