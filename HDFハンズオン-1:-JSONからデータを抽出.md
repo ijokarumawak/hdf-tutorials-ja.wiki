@@ -10,6 +10,10 @@ POSTで受信したデータをKafkaに登録する前に整形しましょう�
 
 最終的なデータ形式を定めてから、入力データをどう変換すればその形になるのかを考えると良いでしょう。
 
+![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/extract-json/flow.png)
+
+- TODO: Output Portの説明
+
 ### EvaluateJsonPathの設定
 
 - Dynamic property
@@ -19,6 +23,8 @@ POSTで受信したデータをKafkaに登録する前に整形しましょう�
 | Destination | flowfile-attribute |
 | message.key | $.name |
 | message.value | $.age |
+
+![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/extract-json/evaluate-json-config.png)
 
 ### ReplaceTextの設定
 
@@ -32,6 +38,7 @@ POSTで受信したデータをKafkaに登録する前に整形しましょう�
 右クリックから`List queue`を選択すると、キューに溜まったFlowFileが確認できます。
 インフォメーションアイコンをクリックして、FlowFileのAttributeやContentが期待通りに変換されているか確認しましょう。
 
+![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/extract-json/list-queue.png)
 
 ### クイズ
 
