@@ -5,6 +5,9 @@
 - NiFiからKafkaへメッセージ転送
 
 それでは、NiFiのUIからデータを受信するためのフローを構築していきましょう！
+NiFiのUIはAmbariのNiFiサービスにあるQuick Linkから表示できます:
+
+![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/ambari/quick-links.png)
 
 ### NiFiでHTTP POSTを受信
 
