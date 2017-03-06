@@ -10,9 +10,14 @@
 
 Process Group"HTTP API"を作成する
 
+![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/add-process-group.png)
+
 この後の操作はHTTP APIの中で行います。
 
 `HandleHttpRequest`プロセッサを追加する
+
+![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/search-processors.png)
+
 
 追加したHandleHttpRequestプロセッサを右クリックし、`Configure`を選択、`PROPERTIES`タブからプロセッサの設定を行います。
 HTTPリクエストを受信するポートを80から9095に変更しましょう。
@@ -21,8 +26,12 @@ HTTPリクエストを受信するポートを80から9095に変更しましょ�
 |----------|-------|
 | Listening Port | 9095 |
 
+https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/configure-processor.png
+
 プロセッサには警告アイコンが表示され、`success`のリレーションがないことと、`HTTP Context Map`が未設定と警告が出ます。
 とりあえずそのままにして、次のプロセッサを追加しましょう。
+
+https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/processor-config-error.png
 
 `ReplaceText`を追加する
 
@@ -39,9 +48,16 @@ HTTPリクエストを受信するポートを80から9095に変更しましょ�
 
 3つのプロセッサをつなぐ
 
+https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/connected-processors.png
+
 LogAttributeにFailureを流す
 
+https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/failure-to-logattribute.png
+
+
 不要なRelationshipをAuto-Terminateする
+
+https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/auto-terminate.png
 
 - HandleHttpResponse: success
 - LogAttribute: success
@@ -49,6 +65,10 @@ LogAttributeにFailureを流す
 Http Context Mapを作成する
 
 HandleHttpResponseの`HTTP Context Map`から、`Create new service...`を選択し、StandardHttpContextMapを作成します。
+
+https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/create-new-service.png
+
+
 再びHandleHttpResponseの設定画面が表示されるので、`HTTP Context Map`の右側に表示される右矢印をクリックしましょう。表示されるダイアログは、「ControllerServiceの設定に移る前に、プロセッサを保存しますか?」というものです。Yesをクリックしましょう。
 
 ControllerServiceとは、複数のプロセッサで共有して利用するコンポーネントです。
@@ -56,10 +76,15 @@ HandleHttpRequestはHTTPリクエストを受信すると、StandardHttpContextM
 
 Controller Servicesタブの稲妻アイコンをクリックして、StandardHttpContextMapを有効化しましょう。
 
+https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/enable-service.png
+
+
 同様にHandleHttpRequestの`HTTP Context Map`でも同じControllerServiceを指定します。
 これでプロセッサに必要な設定が完了しました。
 
 キャンバスの空白部分をクリックし、選択を解除してから、操作パレットのスタートアイコンをクリックして、すべてのプロセッサを起動しましょう。
+
+https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/start-processors.png
 
 cURLでテスト
 
@@ -77,6 +102,8 @@ Server: Jetty(9.3.9.v20160517)
 ```
 
 NiFiのUIに戻ってみると、HandleHttpRequestからHandleHttpResponseまでの正常ルートを1件のデータが通ったことが確認できます。
+
+https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/flow-statistics.png
 
 
 ### まとめクイズ
