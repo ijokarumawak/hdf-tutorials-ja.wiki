@@ -76,6 +76,8 @@ Server: Jetty(9.3.9.v20160517)
 {"Result": "OK"}
 ```
 
+NiFiのUIに戻ってみると、HandleHttpRequestからHandleHttpResponseまでの正常ルートを1件のデータが通ったことが確認できます。
+
 
 ### まとめクイズ
 
