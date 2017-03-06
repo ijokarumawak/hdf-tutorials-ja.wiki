@@ -1,15 +1,33 @@
 本チュートリアルでは[Hortonworks DataFlow(HDF)](https://hortonworks.com/products/data-center/hdf/)で利用可能なOSSプロダクトを少しずつ触りながら、HDFを利用するとどんなシステムが構築できるのかを学習していきます。
 
 ## HDFとは
+
+- Ambariをさわってみよう
 - HDFスタックの構成
 - HDFクラスタの管理概要  
-- Ambariをさわってみよう
+
+### Ambariをさわってみよう
+
+早速手を動かしながらチュートリアルを進めていきましょう。まずはAmbariにログインします。
 
 本ハンズオンではシングルノードのHDFクラスタを使用します。1台のサーバ上でAmbari Server, Ambari Agent、およびAmbariからインストールしたHDFスタック (NiFi, Storm, Kafka)を起動しています。
 
-Ambari管理画面にログインするには、お使いのPCのWebブラウザから、`http://<host>:8080/`へアクセスします。User/Passwordはどちらも`admin`です:
+Ambari管理画面にログインするには、お使いのPCのWebブラウザから、`http://<host>:8080/`へアクセスします。host部にはハンズオン講師から渡されたIPアドレスを利用してください。User/Passwordはどちらも`admin`です:
 
-TODO: screenshot.
+![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/ambari/login.png)
+
+### HDFスタックの構成
+
+- TODO: MPackの説明
+
+![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/ambari/stack-and-versions.png)
+
+### HDFクラスタの管理概要
+
+- TODO: ホストの追加説明
+- TODO: サービスのインストール方法説明
+
+![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/ambari/hosts.png)
 
 ## HDFを活用したシステムを作ってみよう
 
