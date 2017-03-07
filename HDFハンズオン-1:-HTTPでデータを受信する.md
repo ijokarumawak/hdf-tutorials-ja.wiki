@@ -1,23 +1,17 @@
-## データの取込
-- NiFiでHTTP POSTを受信
-- NiFiでJSONから情報を抽出
-- Kafkaトピックの作成
-- NiFiからKafkaへメッセージ転送
+## 1-1: NiFiのUIを表示する
 
 それでは、NiFiのUIからデータを受信するためのフローを構築していきましょう！
 NiFiのUIはAmbariのNiFiサービスにあるQuick Linkから表示できます:
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/ambari/quick-links.png)
 
-### NiFiでHTTP POSTを受信
-
-Process Group"HTTP API"を作成する
+## 1-2: Process Group"HTTP API"を作成する
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/add-process-group.png)
 
 この後の操作はHTTP APIの中で行います。
 
-`HandleHttpRequest`プロセッサを追加する
+## 1-3: `HandleHttpRequest`プロセッサを追加する
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/search-processors.png)
 
@@ -36,36 +30,36 @@ HTTPリクエストを受信するポートを80から9095に変更しましょ�
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/processor-config-error.png)
 
-`ReplaceText`を追加する
+## 1-4: `ReplaceText`を追加する
 
 | Property | Value |
 |----------|-------|
 | Replacement Value | {"Result": "OK"} |
 | Replacement Strategy | Always Replace |
 
-`HandleHttpResponse`を追加する
+## 1-5: `HandleHttpResponse`を追加する
 
 | Property | Value |
 |----------|-------|
 | HTTP Status Code | 202 |
 
-3つのプロセッサをつなぐ
+## 1-6: 3つのプロセッサをつなぐ
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/connected-processors.png)
 
-LogAttributeにFailureを流す
+## 1-7: LogAttributeにFailureを流す
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/failure-to-logattribute.png)
 
 
-不要なRelationshipをAuto-Terminateする
+## 1-8: 不要なRelationshipをAuto-Terminateする
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/auto-terminate.png)
 
 - HandleHttpResponse: success
 - LogAttribute: success
 
-Http Context Mapを作成する
+## 1-9: Http Context Mapを作成する
 
 HandleHttpResponseの`HTTP Context Map`から、`Create new service...`を選択し、StandardHttpContextMapを作成します。
 
@@ -81,17 +75,17 @@ Controller Servicesタブの稲妻アイコンをクリックして、StandardHt
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/enable-service.png)
 
-
 同様にHandleHttpRequestの`HTTP Context Map`でも同じControllerServiceを指定します。
 これでプロセッサに必要な設定が完了しました。
+
+## 1-9: フローを開始し、cURLでテスト
 
 キャンバスの空白部分をクリックし、選択を解除してから、操作パレットのスタートアイコンをクリックして、すべてのプロセッサを起動しましょう。
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/http-post/start-processors.png)
 
-cURLでテスト
 
-サーバにSSHログインし、以下のコマンドでHTTPリクエストを送信して、結果を確認しましょう:
+サーバにSSHログインし(またはお使いのPCから)、以下のコマンドでHTTPリクエストを送信して、結果を確認しましょう:
 
 ```bash
 $ curl -i -XPOST -H "Content-type: application/json" -d '{"name": "C", "age": 20}' localhost:9095
