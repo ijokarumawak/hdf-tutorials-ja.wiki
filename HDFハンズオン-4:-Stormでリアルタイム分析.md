@@ -13,3 +13,5 @@
 よって、3つNiFiへとデータを登録する度に、平均値が更新されるような仕組みです。
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/storm/topology-visualization.png)
+
+### [前へ]() | [次へ]()
