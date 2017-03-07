@@ -24,7 +24,15 @@ Input Portの名前は`ingest`としましょう。
 そして、`PublishKafka_0_10`、`LogAttribute`をつなげます。
 不要なRelationshipはAuto-terminateしてください。
 
-## 3-2: ConsumeKafka_0_10の設定
+## 3-2: PublishKafka_0_10の設定
+
+ハンズオン用の環境では、すでに`input`という名前でKafkaトピックが作成されています。
+NiFiから以下のようにPublishKafkaを設定して、メッセージを登録しましょう。
+
+Kafkaメッセージはkeyとvalueを持っています。
+Keyには、渡ってきたFlowFileの`message.key` Attributeを利用しましょう。
+
+Valueには、FlowFileのcontentが渡されます:
 
 | Property | Value |
 |----------|-------|
