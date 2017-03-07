@@ -30,8 +30,6 @@ Adminの`Stack and Versions`をクリックすると、HDFスタックとしてA
 
 ## 0-3: HDFを活用したシステムを作ってみよう
 
-### 0-3-1: サンプルシステムの概要
-
 NiFiはデータフローオーケストレーションツールとして、各種プロトコル、フォーマットでデータを収集するデータフローの構築、運用に便利です。Stormはリアルタイムストリーミング分析を得意としています。本ハンズオンでは、次のようなデータアプリケーションを作成します:
 
 - NiFiを利用してHTTPプロトコルでデータを受信し、Kafkaトピックへとメッセージを登録
@@ -39,3 +37,5 @@ NiFiはデータフローオーケストレーションツールとして、各�
 - NiFiで結果のKafkaトピックからデータを受信し、ファイルシステムへ保存
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/sample-system.png?raw=true)
+
+### [次へ](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/HDF%E3%83%8F%E3%83%B3%E3%82%BA%E3%82%AA%E3%83%B3-1:-%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E5%8F%96%E8%BE%BC)
