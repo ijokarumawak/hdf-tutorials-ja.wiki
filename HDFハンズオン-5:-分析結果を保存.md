@@ -1,10 +1,12 @@
 Stormで処理したリアルタイム分析の結果をKafkaトピックから受信し、ファイルシステムに保存しましょう。
 
+## 5-1: 必要なプロセッサを追加する
+
 Reporting ProcessGroup内にプロセッサを追加します。
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/consume-kafka/flow.png)
 
-ConsumeKafka_0_10
+## 5-2: ConsumeKafka_0_10
 
 | Property | Value |
 |----------|-------|
@@ -12,21 +14,21 @@ ConsumeKafka_0_10
 | Topic Name(s) | report |
 | Group ID | nifi |
 
-UpdateAttribute
+## 5-3: UpdateAttribute
 
 | Property | Value |
 |----------|-------|
 | filename | latest.json |
 | mime.type | application/json |
 
-PutFile
+## 5-4: PutFile
 
 | Property | Value |
 |----------|-------|
 | Directory | /opt/hdf-handson/report |
 | Conflict Resolution Strategy | replace |
 
-分析結果を確認しながらテスト
+## 5-5: 分析結果を確認しながらテスト
 
 ターミナルを２つ開きます。それぞれ、サーバにSSHでログインし、
 
