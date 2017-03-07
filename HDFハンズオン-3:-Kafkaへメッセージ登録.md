@@ -10,9 +10,19 @@ Kafkaへメッセージ登録を行う部分は、HTTP APIとは別の、`Report
 こうすることで、HTTP以外の、TCPやMQTTなどでメッセージを受信するルートを増やす際に、変換部分のみを実装すれば良くなります。
 グループの区切り方は様々です、一つの参考にしてください。
 
+Root (一番親) のProcessGroupに戻り、`Reporting`という名前のProcessGroupを作成しましょう。
 以降の作業はReporting内で行います。
 
+## 3-2: 必要なコンポーネントを配置する
+
+このProcessGroupでは、データを受け取ってKafkaへと登録する機能を実装します。
+他のProcessGroupからFlowFileを渡すために、`Reporting`グループへ`Input Port`を追加します。
+Input Portの名前は`ingest`としましょう。
+
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/publish-kafka/flow.png)
+
+そして、`PublishKafka_0_10`、`LogAttribute`をつなげます。
+不要なRelationshipはAuto-terminateしてください。
 
 ## 3-2: ConsumeKafka_0_10の設定
 
