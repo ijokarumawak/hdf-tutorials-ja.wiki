@@ -16,11 +16,20 @@ POSTで受信したデータをKafkaに登録する前に整形しましょう�
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/extract-json/flow.png)
 
-- TODO: Output Portの説明
+次のプロセッサを追加します:
+
+- EvaluateJsonPath: FlowFileのcontentをJSONとしてパースし、JSONPathで任意の要素の値を抽出します。抽出結果をFlowFileのAttributeに保存しましょう。
+- ReplaceText: Kafkaに登録する際、FlowFileのContentがメッセージのvalueとなります。抽出したJSON内の値を再びFlowFileのContentに戻します。
+
+先のイメージの様にこれらのプロセッサを`HandleHttpRequest`からつなぎます。不要なRelationshipはterminateして、エラー系のRelationshipはLogAttributeへとつなぎましょう。
+
+Relationshipの線の上をダブルクリックすると、新しいポイントを追加できます。きれいに配置したい場合に便利です。
+
+そして、`posted`という名前の`Output Port`を最後に配置しましょう。これは、HTTP POSTで受信したデータを、他のProcessGroupから利用するためのものです。
 
 ## 2-3: EvaluateJsonPathの設定
 
-- Dynamic property
+プロセッサには`Dynamic Property`をサポートするものがあります。EvaluateJsonPathもその一つで、値の抽出に利用するJSONPathを設定する際に利用します。
 
 | Property | Value |
 |----------|-------|
@@ -28,9 +37,13 @@ POSTで受信したデータをKafkaに登録する前に整形しましょう�
 | message.key | $.name |
 | message.value | $.age |
 
+`$.name`はルート要素直下の`name`の値を抽出するJSONPathです。結果を`message.key`というキーでFlowFileのAttributeに保存します。
+
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/extract-json/evaluate-json-config.png)
 
 ## 2-4: ReplaceTextの設定
+
+先のEvaluateJsonPathで抽出した数値をFlowFileのcontentに設定します。
 
 | Property | Value |
 |----------|-------|
