@@ -1,12 +1,10 @@
 本チュートリアルでは[Hortonworks DataFlow(HDF)](https://hortonworks.com/products/data-center/hdf/)で利用可能なOSSプロダクトを少しずつ触りながら、HDFを利用するとどんなシステムが構築できるのかを学習していきます。
 
-## HDFとは
+## 0-1: Hortonworks DataFlow (HDF)とは
 
-- Ambariをさわってみよう
-- HDFスタックの構成
-- HDFクラスタの管理概要  
+## 0-2: Ambariをさわってみよう
 
-### Ambariをさわってみよう
+### 0-2-1: Ambariにログイン
 
 早速手を動かしながらチュートリアルを進めていきましょう。まずはAmbariにログインします。
 
@@ -16,22 +14,21 @@ Ambari管理画面にログインするには、お使いのPCのWebブラウザ
 
 ![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/ambari/login.png)
 
-### HDFスタックの構成
+### 0-2-1: HDFスタックの構成を確認
 
-- TODO: MPackの説明
+Adminの`Stack and Versions`をクリックすると、HDFスタックとしてAmbariに登録されているサービスの一覧、バージョン、インストール状況などが確認できます。
 
 ![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/ambari/stack-and-versions.png)
 
-### HDFクラスタの管理概要
+### 0-2-2: HDFクラスタの構成を確認
 
-- TODO: ホストの追加説明
-- TODO: サービスのインストール方法説明
+`Hosts`をクリックすると、HDFクラスタに参加しているノードの一覧が確認できます。Ambariから新しいホストを追加すると、そのホスト上でAmbari Agentがインストールされます。その後、HDFの任意のサービスをデプロイします。
 
 ![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/ambari/hosts.png)
 
-## HDFを活用したシステムを作ってみよう
+## 0-3: HDFを活用したシステムを作ってみよう
 
-### サンプルシステムの概要
+### 0-3-1: サンプルシステムの概要
 
 NiFiはデータフローオーケストレーションツールとして、各種プロトコル、フォーマットでデータを収集するデータフローの構築、運用に便利です。Stormはリアルタイムストリーミング分析を得意としています。本ハンズオンでは、次のようなデータアプリケーションを作成します:
 
@@ -39,5 +36,4 @@ NiFiはデータフローオーケストレーションツールとして、各�
 - StormでKafkaのメッセージを受信し、リアルタイム分析を行い、結果を別のKafkaトピックへと登録
 - NiFiで結果のKafkaトピックからデータを受信し、ファイルシステムへ保存
 
-TODO: screenshot.
-
+![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/sample-system.png?raw=true)
