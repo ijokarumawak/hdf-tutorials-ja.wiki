@@ -1,3 +1,5 @@
+## 3-1: `Reporting` ProcessGroupを作成する
+
 Kafkaへメッセージ登録を行う部分は、HTTP APIとは別の、`Reporting`というProcessGroupに作成します。
 単一のグループで作業を進め、大きなデータフローになってくると、管理が煩雑になってしまいます。
 チュートリアルでは、以下の２つに分けています:
@@ -8,13 +10,11 @@ Kafkaへメッセージ登録を行う部分は、HTTP APIとは別の、`Report
 こうすることで、HTTP以外の、TCPやMQTTなどでメッセージを受信するルートを増やす際に、変換部分のみを実装すれば良くなります。
 グループの区切り方は様々です、一つの参考にしてください。
 
-Reporting ProcessGroupを作成する
-
 以降の作業はReporting内で行います。
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/publish-kafka/flow.png)
 
-ConsumeKafka_0_10の設定
+## 3-2: ConsumeKafka_0_10の設定
 
 | Property | Value |
 |----------|-------|
@@ -22,12 +22,11 @@ ConsumeKafka_0_10の設定
 | Topic Name | input |
 | Kafka Key | ${message.key} |
 
-HTTP APIからReportingへデータ挿入
+## 3-3: HTTP APIからReportingへデータを流し込む
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/publish-kafka/http-api-to-reporting.png)
 
-
-Console Consumerで確認しながらテスト
+## 3-4: Console Consumerで確認しながらテスト
 
 サーバにSSHでログインし、以下のコマンドでConsole Consumerを起動しておきます。
 NiFiからメッセージがPublishされると、こちらで確認できるはずですね:
