@@ -50,6 +50,11 @@ Relationshipの線の上をダブルクリックすると、新しいポイン�
 | Replacement Value | ${message.value} |
 | Replacement Strategy | Always Replace |
 
+Replacement Valueでは、FlowFileのAttributeを指定しています。`$`で始まりますが、これはJSONPathではありません。
+[NiFi Expression Language (通称EL)](https://nifi.apache.org/docs/nifi-docs/html/expression-language-guide.html)です。
+
+Attribute値を抜き出すだけでなく、加工したり、条件判定したりできます。
+
 ## 2-5: EvalueateJsonPath、ReplaceTextを起動して動作確認
 
 右クリックから`List queue`を選択すると、キューに溜まったFlowFileが確認できます。
