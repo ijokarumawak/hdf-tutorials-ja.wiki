@@ -24,7 +24,7 @@ Input Portの名前は`ingest`としましょう。
 そして、`PublishKafka_0_10`、`LogAttribute`をつなげます。
 不要なRelationshipはAuto-terminateしてください。
 
-## 3-2: PublishKafka_0_10の設定
+## 3-3: PublishKafka_0_10の設定
 
 ハンズオン用の環境では、すでに`input`という名前でKafkaトピックが作成されています。
 NiFiから以下のようにPublishKafkaを設定して、メッセージを登録しましょう。
@@ -40,11 +40,14 @@ Valueには、FlowFileのcontentが渡されます:
 | Topic Name | input |
 | Kafka Key | ${message.key} |
 
-## 3-3: HTTP APIからReportingへデータを流し込む
+## 3-4: HTTP APIからReportingへデータを流し込む
+
+ルートProcessGroupへと戻り、HTTP APIからReportingへとRelationをつなぎましょう。
+このように、ProcessGroup間はInput PortとOutput Portでデータの連携が可能です。
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/publish-kafka/http-api-to-reporting.png)
 
-## 3-4: Console Consumerで確認しながらテスト
+## 3-5: Console Consumerで確認しながらテスト
 
 サーバにSSHでログインし、以下のコマンドでConsole Consumerを起動しておきます。
 NiFiからメッセージがPublishされると、こちらで確認できるはずですね:
@@ -54,4 +57,3 @@ cd /usr/hdf/current/kafka-broker
 ./bin/kafka-console-consumer.sh --topic input --bootstrap-server 0.hdf.aws.mine:6667 --new-consumer
 ```
 
-`input`という名前のKafkaトピックはすでに作成済です。
