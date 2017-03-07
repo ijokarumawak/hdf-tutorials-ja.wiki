@@ -58,3 +58,5 @@ watch cat /opt/hdf-handson/report/latest.json
 ```
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/consume-kafka/test.png)
+
+### [前へ]() | [次へ]()
