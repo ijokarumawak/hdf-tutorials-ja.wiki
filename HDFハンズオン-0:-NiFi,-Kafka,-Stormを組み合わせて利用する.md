@@ -2,6 +2,8 @@
 
 ## 0-1: Hortonworks DataFlow (HDF)とは
 
+[Hortonworks DataFlow (HDF)](https://hortonworks.com/products/data-center/hdf/)とは、高速なストリーミング分析を容易に実現し、データ収集、キュレーション、分析、デリバリをリアルタイムで、オンプレミスでもクラウドでも実行可能な、Apache NiFi、Kafka、Stormが統合されたソリューションです。
+
 ## 0-2: Ambariをさわってみよう
 
 ### 0-2-1: Ambariにログイン
