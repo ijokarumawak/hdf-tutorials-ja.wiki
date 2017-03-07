@@ -57,3 +57,4 @@ cd /usr/hdf/current/kafka-broker
 ./bin/kafka-console-consumer.sh --topic input --bootstrap-server 0.hdf.aws.mine:6667 --new-consumer
 ```
 
+### [前へ]() | [次へ]()
