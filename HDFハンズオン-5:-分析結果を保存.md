@@ -2,9 +2,21 @@ Stormで処理したリアルタイム分析の結果をKafkaトピックから�
 
 ## 5-1: 必要なプロセッサを追加する
 
-Reporting ProcessGroup内にプロセッサを追加します。
+`Reporting` ProcessGroup内にプロセッサを追加します。
 
 ![](https://github.com/ijokarumawak/hdf-tutorials-ja/blob/master/images/nifi/consume-kafka/flow.png)
+
+- ConsumeKafka_0_10: `report`トピックからメッセージを受信します
+- UpdateAttribute: `filename` Attributeを設定します
+- PutFile: ファイルシステムへFlowFileを出力します
+
+もうRelationshipの設定にも慣れてきたのではないでしょうか。
+
+- 正常系をつなぐ
+- 異常系を別ルートへ
+- 不要なものはAuto-Terminate
+
+です。
 
 ## 5-2: ConsumeKafka_0_10
 
@@ -16,17 +28,17 @@ Reporting ProcessGroup内にプロセッサを追加します。
 
 ## 5-3: UpdateAttribute
 
-| Property | Value |
-|----------|-------|
-| filename | latest.json |
-| mime.type | application/json |
+| Property | Value | Memo |
+|----------|-------|------|
+| filename | latest.json | |
+| mime.type | application/json | 必須ではありませんが、設定しておくとFlowFileのPreviewがちゃんと見えたりして便利です |
 
 ## 5-4: PutFile
 
-| Property | Value |
-|----------|-------|
-| Directory | /opt/hdf-handson/report |
-| Conflict Resolution Strategy | replace |
+| Property | Value | Memo |
+|----------|-------|------|
+| Directory | /opt/hdf-handson/report | |
+| Conflict Resolution Strategy | replace | すでに同一のファイル名がある場合は上書きします |
 
 ## 5-5: 分析結果を確認しながらテスト
 
