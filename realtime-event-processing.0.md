@@ -359,6 +359,15 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/TruckDriverMonitoring-4.png)
 
+### VISIT YOUR DASHBOARD OF SUPERSET SLICE VISUALIZATIONS
+1. Dashboardsタブをクリックすると、ダッシュボードのリストが表示されます。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/superset_dashboard_list-4.png)
+
+2. TruckDriverMonitoringのダッシュボードを選択します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/dashboard_slices-4.png)
+
 ## まとめ
 ## 参考文献
 ## 付録: リアルタイムイベント処理のデモについてのトラブルシューティング
