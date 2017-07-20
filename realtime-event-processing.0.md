@@ -101,7 +101,7 @@ Mapboxは地図でデータの可視化を作成できるサービスで、Super
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/update_mapbox_api_field-4.png)
 
-- Saveをクリックし、Save Configurationに`MAPBOX_API_KEY added`を入力し、もう一度Saveを押下します。とにかく進みます。
+- Saveをクリックし、Save Configurationに`MAPBOX_API_KEY added`を入力し、もう一度Saveを押下します。
 
 3. **Druid SuperSet**コンポーネントを再起動します。
 
