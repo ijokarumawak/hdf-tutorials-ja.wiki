@@ -208,4 +208,87 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのクイッ
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/start_nifi_flow_pg_uc1-4.png)
 
 ## Step 5: Druid SuperSetのデータを前処理するためのSAMトポロジをデプロイする
+1. Ambari SAM Service SummaryウィンドウからStreaming Analytics Manager（SAM）の“Quick Link”を起動するか、`http://sandbox-hdf.hortonworks.com:17777/`でSAMを開きます。
+2. 左隅にあるツールの“Configuration”をクリック -> “Service Pool”リンクを選択
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/service_pool_sam-4.png)
+
+3. Ambari API URLに http://sandbox-hdf.hortonworks.com:8080/api/v1/clusters/Sandbox を入力します。
+4. ユーザ名`admin`、パスワード`admin`でログインします。
+
+- **SAM Service PoolをAmbari API URLに指し示します。**
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/insert_ambari_rest_url_service_pool-4.png)
+
+- **SAMクラスタが作成されました。**
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/cluster_added-4.png)
+
+5. ホーム画面に戻るために、左上にあるSAMのロゴをクリックします。
+6. ツールの“Configuration”をクリックし、“Environments”をクリックします。以下の表について、以下のプロパティ値を持つ新しい環境がを追加するために、“+”ボタンをクリックします。
+
+Table 5: Environment metadata
+
+| PROPERTY    | VALUE                  |
+|-------------|------------------------|
+| Name        | HDF3_Docker_Sandbox    |
+| Description | SAM Environment Config |
+| Service     | Include all services   |
+
+OKをクリックして環境を作成します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/HDF3_Docker_Sandbox-4.png)
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/environment_created_successfully-4.png)
+
+7. 左隅にある“Tool”アイコンをクリックし、次に“Application Resources”をクリックして、UDFタブを押下します。新しいUDFを追加するためには‘+’をクリックします。以下の表について、“ADD UDF”ウィンドウのフィールドに下記のプロパティ値を入力し、OKをクリックします。
+
+| PROPERTY     | VALUE                                     |
+|--------------|-------------------------------------------|
+| Name         | ROUND                                     |
+| Display Name | ROUND                                     |
+| Description  | Rounds a double to integer                |
+| Type         | FUNCTION                                  |
+| Classname    | hortonworks.hdf.sam.custom.udf.math.Round |
+| UDF JAR      | sam-custom-udf-0.0.5.jar                  |
+
+> 注釈: UDF JARは、以前ダウンロードした“sam”フォルダの“templates”フォルダにあります。
+
+- **新しいUDFを追加**
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/add_udf_round-4.png)
+
+- **ROUND UDFが追加されました**
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/round_udf_added-4.png)
+
+SAMのロゴを押下し、“My Application”ページに戻ります。
+
+8. “+”ボタンをクリックして新しいアプリケーションを追加します。“Import Application”を選択します。“sam”フォルダから“IOT-Trucking-Ref-App.json”のテンプレートを選択します。
+
+- Application Name: `IOT-Trucking-Demo`
+- Environment: HDF3\_Docker\_Sandbox
+
+**OK**をクリックします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/iot-trucking-demo-4.png)
+
+9. キャンバスに表示されるSAMトポロジから、両方のKafka Sinkを確認します。それぞれをダブルクリックし、“Security Protocol”で“PLAINTEXT”が選択されていることを確認します。Kafka BrokerのURLは、`sandbox-hdf.hortonworks.com:6667`を指すはずです。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/kafka_sinks_edit_broker_url-4.png)
+
+10. Druid Sinkを確認し、ZOOKEEPER CONNECT STRING URLが`sandbox-hdf.hortonworks.com:2181`に設定されていることを確認します。それ以外であったら更新をします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/verify_druid_url-4.png)
+
+11. SAMトポロジをデプロイするためには、右下の**Run**アイコンをクリックします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/run_the_sam_app-4.png)
+
+- 注釈: “Are you sure want to continue with this configuration?”のウィンドウが表示され、デフォルトの設定を維持してOKをクリックします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/build-app-jars-4.png)
+
+デモが正常にデプロイされたことを示すはずです。
+
 ## Step 6: アプリケーションでData-Loaderを実行する
