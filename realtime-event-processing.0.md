@@ -61,5 +61,17 @@ cd /usr/hdf/current/streamline
 
 ## 概要
 - [コンセプト](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0#%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%97%E3%83%88)
+- [Step 1: Druid ServiceにMAPBox APIキーを追加する]()
+- [Step 2: Kafkaトラックトピックが作成されていることを確認する]()
+- [Step 3: Schema Registryにトラックスキーマを作成する]()
+- [Step 4: GeoEnrich Kafka DataにNiFiフローを導入する]()
+- [Step 5: Druid SuperSetのデータを前処理するためのSAMトポロジをデプロイする]()
+- [Step 6: アプリケーションでData-Loaderを実行する]()
 
 ## コンセプト
+## Step 1: Druid ServiceにMAPBox APIキーを追加する
+## Step 2: Kafkaトラックトピックが作成されていることを確認する
+## Step 3: Schema Registryにトラックスキーマを作成する
+## Step 4: GeoEnrich Kafka DataにNiFiフローを導入する
+## Step 5: Druid SuperSetのデータを前処理するためのSAMトポロジをデプロイする
+## Step 6: アプリケーションでData-Loaderを実行する
