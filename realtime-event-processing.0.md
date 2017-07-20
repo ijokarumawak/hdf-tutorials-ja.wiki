@@ -60,7 +60,7 @@ cd /usr/hdf/current/streamline
 8. HDFSを起動したのと同じ方法で、Storm、Ambari Metrics、Kafka、Druid、Registry、Streaming Analytics Manager（SAM）を起動します。
 
 ## 概要
-- [コンセプト](#concepts)
+- [コンセプト](#user-content-コンセプト-1)
 - [Step 1: Druid ServiceにMAPBox APIキーを追加する]()
 - [Step 2: Kafkaトラックトピックが作成されていることを確認する]()
 - [Step 3: Schema Registryにトラックスキーマを作成する]()
@@ -68,7 +68,7 @@ cd /usr/hdf/current/streamline
 - [Step 5: Druid SuperSetのデータを前処理するためのSAMトポロジをデプロイする]()
 - [Step 6: アプリケーションでData-Loaderを実行する]()
 
-## <h2 id="concepts">コンセプト</h2>
+## コンセプト
 ## Step 1: Druid ServiceにMAPBox APIキーを追加する
 ## Step 2: Kafkaトラックトピックが作成されていることを確認する
 ## Step 3: Schema Registryにトラックスキーマを作成する
