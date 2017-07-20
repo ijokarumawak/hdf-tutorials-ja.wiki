@@ -388,3 +388,7 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 ```sh
 (ps -ef | grep data-loader)
 ```
+
+2. NiFiがkafkaのキューを吐かせます。NiFiフローのデータは0になります。
+3. Ambariからすべてのサービスを停止します。
+4. HDF 3.0 Sandboxのインスタンスをシャットダウンします。
