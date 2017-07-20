@@ -330,6 +330,35 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/datasource_chart_type-4.png)
 
+### CREATE A “SUNBURST” DRIVERVIOLATIONSSUNBURST VISUALIZATION
+1. Data Source & Chart Typeから、“Table View”をクリックし、Chart typeを`Sunburst`に設定します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/set_table_view-4.png)
+
+2. “Time”から、“Time Granularity”を`one day`に設定します。“Since”を`7 days ago`に、“Until”を`now`に設定します。
+3. Hierarchyを`driverName, eventType`に設定します。
+4. 左上にある“green query button”を押下してクエリを実行し、出力を確認します。Sunburstの可視化には18.49秒かかります。
+
+5. Save asボタンをクリックして、Save asには`DriverViolationsSunburst`と入力し、add to new Dashboardには`TruckDriverMonitoring`を入力して、保存をします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/TruckDriverMonitoring-4.png)
+
+### CREATE A “MAPBOX” DRIVERVIOLATIONMAP VISUALIZATION
+1. “Table View”で`Mapbox`を選択します。
+
+2. Keep previous configs for **Time**.
+2. **Time**には以前の設定を保持しておきます。
+3. “Longitude”と“Latitude”を名前付き変数（経度と緯度）に変更します。
+4. “Clustering Radius”を`20`に設定します。
+5. “GroupBy”を`latitude,longitude,route`に設定します。
+6. “Label”を`route`に設定します。
+7. “Map Style”を`Outdoors`に設定します。
+8. Viewportから、“Default Long field”を`-90.1`に、Latを`38.7`に、Zoomを`5.5`に設定します。
+9. クエリを実行します。
+10. “Save As”ボタンをクリックして、“Save as”を選択し`DriverViolationMap`と名付けます。その後、“Add slice to existing dashboard”を選択し、ドロップダウンから`TruckDriverMonitoring`を選びます。“Save”を押下します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/TruckDriverMonitoring-4.png)
+
 ## まとめ
 ## 参考文献
 ## 付録: リアルタイムイベント処理のデモについてのトラブルシューティング
