@@ -368,6 +368,10 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/dashboard_slices-4.png)
 
+### TRY OUT THE OTHER SUPERSET VISUALIZATIONS (OPTIONAL)
+1. “TruckDriverMonitoring”のダッシュボードにて、“+”ボタンで新しいスライスを作成し、他の可視化を探索します。
+2. 新しい可視化スライスを作成します。
+
 ## まとめ
 ## 参考文献
 ## 付録: リアルタイムイベント処理のデモについてのトラブルシューティング
