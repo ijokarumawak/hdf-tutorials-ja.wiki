@@ -58,7 +58,7 @@ cd /usr/hdf/current/streamline
 8. HDFSを起動したのと同じ方法で、Storm、Ambari Metrics、Kafka、Druid、Registry、Streaming Analytics Manager（SAM）を起動します。
 
 ## 概要
-- [概念](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0#%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%97%E3%83%88)
+- [概念](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0#%E6%A6%82%E5%BF%B5)
 - [Step 1: Druid ServiceにMAPBox APIキーを追加する](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0#step-1-druid-service%E3%81%ABmapbox-api%E3%82%AD%E3%83%BC%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B)
 - [Step 2: Kafkaトラックトピックが作成されていることを確認する](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0#step-2-kafka%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%E3%83%88%E3%83%94%E3%83%83%E3%82%AF%E3%81%8C%E4%BD%9C%E6%88%90%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B)
 - [Step 3: Schema Registryにトラックスキーマを作成する](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0#step-3-schema-registry%E3%81%AB%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%E3%82%B9%E3%82%AD%E3%83%BC%E3%83%9E%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B)
@@ -71,14 +71,12 @@ cd /usr/hdf/current/streamline
 - [付録: リアルタイムイベント処理のデモについてのトラブルシューティング](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0#%E4%BB%98%E9%8C%B2-%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E5%87%A6%E7%90%86%E3%81%AE%E3%83%87%E3%83%A2%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0)
 
 ## 概念
-### SUPERSET
-SuperSetは、視覚的、直観的、対話的なデータ探索プラットフォームです。このプラットフォームは、可視化されたデータセットにて、友人やビジネスクライアントとダッシュボードを迅速に作成して共有する方法を提供します。様々な可視化オプションはデータを分析するために使用し、それを解釈します。Semantic Layerは、データストアをUIに表示する方法を制御するためにユーザを許可します。
+### SuperSet
+SuperSetは、視覚的、直観的、対話的なデータ探索プラットフォームです。このプラットフォームは、可視化されたデータセットにて、友人やビジネスクライアントとダッシュボードを迅速に作成して共有する方法を提供します。様々な可視化オプションはデータを分析するために使用し、それを解釈します。Semantic Layerは、データストアをUIに表示する方法を制御するためにユーザを許可します。このモデルは安全であり、特定の機能だけが特定のユーザによってアクセスできる複雑なルールにユーザを許可します。SuperSetは、Druidやマルチシステムと互換性のある柔軟性を提供している他のデータストア（SQLAlchemy、Python ORMなど）と結合できます。
 
-（この後の部分、一旦保留）
-
-### DRUID
-### STREAM ANALYTICS MANAGER (SAM)
-### SCHEMA REGISTRY
+### Druid
+### Stream Analytics Manager (SAM)
+### Schema Registry
 
 ## Step 1: Druid ServiceにMAPBox APIキーを追加する
 Mapboxは地図でデータの可視化を作成できるサービスで、SuperSetで使用します。SuperSetでMapboxの地図の可視化機能を使用するためには、MapBox APIキーをDruidの設定として追加する必要があります。
