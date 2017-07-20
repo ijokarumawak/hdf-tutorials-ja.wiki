@@ -79,13 +79,37 @@ SuperSetは、視覚的、直観的、対話的なデータ探索プラットフ
 （この後の部分、一旦保留）
 
 ### DRUID
-
 ### STREAM ANALYTICS MANAGER (SAM)
-
-
+### SCHEMA REGISTRY
 
 ## Step 1: Druid ServiceにMAPBox APIキーを追加する
+Mapboxは地図でデータの可視化を作成できるサービスで、SuperSetで使用します。SuperSetでMapboxの地図の可視化機能を使用するためには、MapBox APIキーをDruidの設定として追加する必要があります。
+1. APIキーを取得するためには、`mapbox.com`に移動し、アカウントを作成します。その後、Mapbox Studio -> “My Access Tokens” -> “Create a new token” -> `DruidSuperSetToken`という名前を付け、初期設定を保持します。
+
+### Mapbox Studio
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/mapbox_studio-4.png)
+
+### My access tokens
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/my_access_tokens-4.png)
+
+### Create a new token: DruidSuperSetToken
+- デフォルトのパラメータのままで、トークンの名前を`DruidSuperSetToken`にします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/create_new_token_druidsuperset-4.png)
+
+2. Ambari Druid Serviceから、Config -> Advanced -> フィルターフィールドで`MAPBOX_API_KEY`を検索すると、このプロパティーが表示されます。 mapbox.comから取得した**MAPBOX_API_KEY**を記入してください。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/update_mapbox_api_field-4.png)
+
+- Saveをクリックし、Save Configurationに`MAPBOX_API_KEY added`を入力し、もう一度Saveを押下します。とにかく進みます。
+
+3. **Druid SuperSet**コンポーネントを再起動します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/restart_druid-4.png)
+
 ## Step 2: Kafkaトラックトピックが作成されていることを確認する
+
+
 ## Step 3: Schema Registryにトラックスキーマを作成する
 ## Step 4: GeoEnrich Kafka DataにNiFiフローを導入する
 ## Step 5: Druid SuperSetのデータを前処理するためのSAMトポロジをデプロイする
