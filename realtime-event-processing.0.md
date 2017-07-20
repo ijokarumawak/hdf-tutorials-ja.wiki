@@ -67,10 +67,10 @@ cd /usr/hdf/current/streamline
 - [Step 4: GeoEnrich Kafka DataにNiFiフローを導入する](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0#step-4-geoenrich-kafka-data%E3%81%ABnifi%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E5%B0%8E%E5%85%A5%E3%81%99%E3%82%8B)
 - [Step 5: Druid SuperSetのデータを前処理するためのSAMトポロジをデプロイする](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0#step-5-druid-superset%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E5%89%8D%E5%87%A6%E7%90%86%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AEsam%E3%83%88%E3%83%9D%E3%83%AD%E3%82%B8%E3%82%92%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E3%81%99%E3%82%8B)
 - [Step 6: アプリケーションでData-Loaderを実行する](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0#step-6-%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7data-loader%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B)
-- Step 7
-- まとめ
-- 参考文献
-- 付録: リアルタイムイベント処理のデモについてのトラブルシューティング
+- [STEP 7: スライスを持つSuperSetダッシュボードを作成する]()
+- [まとめ]()
+- [参考文献]()
+- [付録: リアルタイムイベント処理のデモについてのトラブルシューティング]()
 
 ## コンセプト
 ### SUPERSET
@@ -318,3 +318,18 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 5. Storm Monitorをクリックし、ストームがタプルを処理していることを確認します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/storm_process_data-4.png)
+
+## STEP 7: スライスを持つSuperSetダッシュボードを作成する
+1. Ambariダッシュボードから、Druid Serviceをクリックします。その後、“Quick Links”ドロップダウンを押下し、SuperSetを選択します。
+2. 初期設定でログインしていない場合、ログインの認証情報は`admin / hadoophadoop`です。
+3. “Sources”、“Refresh Druid Metadata”の順にクリックします。SAMトポロジによって作成された2つのデータソースは、25分以内に表示されます。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/druid_datasource_appears-4.png)
+
+4. “Data Source”として`violation-events-cube-2`を選択すると、データの可視化を作成できる“Datasource & Chart Type”ページが表示されます。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/datasource_chart_type-4.png)
+
+## まとめ
+## 参考文献
+## 付録: リアルタイムイベント処理のデモについてのトラブルシューティング
