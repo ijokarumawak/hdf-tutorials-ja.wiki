@@ -20,7 +20,7 @@ https://hortonworks.com/tutorial/real-time-event-processing-in-nifi-sam-schema-r
 
 2. SAMのデモの依存関係をローカルマシンにダウンロードします。
 
-```
+```sh
 cd ~/Downloads
 wget https://github.com/hortonworks/data-tutorials/raw/master/tutorials/hdf/realtime-event-processing-in-nifi-sam-sr-superset/assets/templates.zip
 unzip templates.zip
@@ -33,7 +33,7 @@ unzip templates.zip
 2. 左にあるサイドバーから“Streaming Analytics Manager (SAM)”を選択し、Summaryタブが表示されたら“Service Actions”をクリックし、“Start”ボタンをクリックして“maintenance mode”をオフにします。
 3. ホストマシンでターミナルを開き、SSHでHDF sandboxに入ります。“bootstrap-storage.sh drop-create”のコマンドは、SAMのメタデータを格納するためにmysqlのテーブルをリセットします。“bootstrap.sh pulls”コマンドは、SAM（streamline）のデフォルトコンポーネント、Notifier、UDF、roleを作成します。以下のコマンドを実行します。
 
-```
+```sh
 ssh root@localhost -p 12222
 cd /usr/hdf/current/streamline
 ./bootstrap/bootstrap-storage.sh drop-create
@@ -188,5 +188,24 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのクイッ
 **Save**をクリックします。
 
 ## Step 4: GeoEnrich Kafka DataにNiFiフローを導入する
+1. Ambari NiFi Service SummaryウィンドウからNiFi “Quick Link”を起動するか、`http://sandbox-hdf.hortonworks.com:19090/nifi`でNiFiを開きます。
+2.  “Operate panel”のNiFi upload templateボタンを使用して、以前ダウンロードした“templates” -> “nifi”フォルダにある`Nifi_and_Schema_Registry_Integration.xml`をアップロードします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/upload_nifi_template-4.png)
+
+3. テンプレートアイコンを“components toolbar”からキャンバスにドラッグし、アップロードしたばかりのテンプレートを追加します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/template_of_nifi_flow_use_case1-4.png)
+
+4. “Operate panel”の左隅にある歯車をクリックし、“Controller Services”タブを開きます。
+5. “HWX Schema Registry”サービスを確認します。Schema RegistryのREST API URLがHDF 3.0 Sandboxで実行されている適切なSchema Registryを指していることを確認します。それは`http://sandbox-hdf.hortonworks.com:17788/api/v1`にする必要があります。
+6. “HWX Schema Registry”サービスが有効であることを確認します。“HWX Schema Registry”に依存する他のすべての関連するサービスが有効であることを確認します。下図のように有効になっていない場合は、**Lightning Bolt**の記号をクリックして有効にします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/nifi_controller_services-4.png)
+
+7. NiFiフローのルートレベルから、左下の“NiFi Flow”に示すように、**NiFiフローを開始します**。“Use Case 1”のプロセスグループを右クリックし、“Start”を選択します。“Data-Loader”が実行されるまで、データの登録は開始されません。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/start_nifi_flow_pg_uc1-4.png)
+
 ## Step 5: Druid SuperSetのデータを前処理するためのSAMトポロジをデプロイする
 ## Step 6: アプリケーションでData-Loaderを実行する
