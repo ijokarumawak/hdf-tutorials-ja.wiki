@@ -383,3 +383,9 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 - [Schema Registry](http://docs.confluent.io/current/schema-registry/docs/index.html)
 
 ## 付録: リアルタイムイベント処理のデモについてのトラブルシューティング
+### APPENDIX A: SHUTDOWN THE SAM APPLICATION
+### 付録A: SAMアプリケーションのシャットダウン
+1. data-loaderを強制終了する。
+```sh
+(ps -ef | grep data-loader)
+```
