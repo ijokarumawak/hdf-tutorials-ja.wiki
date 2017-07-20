@@ -415,3 +415,26 @@ sudo su -
 /usr/hdp/current/kafka-broker/bin/kafka-topics.sh --create --if-not-exists --zookeeper sandbox-hdf.hortonworks.com:2181 --replication-factor 1 --partition 1 --topic truck_events_avro
 /usr/hdp/current/kafka-broker/bin/kafka-topics.sh --create --if-not-exists --zookeeper sandbox-hdf.hortonworks.com:2181 --replication-factor 1 --partition 1 --topic truck_speed_events_avro
 ```
+
+### 付録C: SAMトポロジにNotification Sinkを追加する
+1. 左にあるprocessorバーをNotification Sinkまでスクロールします。Notification Sinkをドラッグしてトポロジに接続します。デフォルトコネクションを受け入れます。
+
+- Notification Sinkまでスクロールします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/notification_sink-4.png)
+
+- キャンバスにNotification Sinkをドラッグします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/drag_notification_sink_to_canvas-4.png)
+
+2. Notification sinkを編集し、下記のプロパティ値を追加します。
+
+| PROPERTY      | VALUE                 |
+|---------------|-----------------------|
+| Username      | hwx.se.test@gmail.com |
+| Password      | StrongPassword        |
+| Host          | smtp.gmail.com        |
+| Port          | 587                   |
+| From/To Email | hwx.se.test@gmail.com |
+| Subject       | Driver Violation      |
+| Message       | Driver ${driverName} is speeding at ${speed_AVG} mph over the last 3 minutes |
