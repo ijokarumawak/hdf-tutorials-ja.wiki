@@ -305,3 +305,16 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 2. nohup.outファイルにデータが取り込まれていることを確認します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/data-loader-output-4.png)
+
+### 6.1 データフローとストリームプロセスを検証するデータ
+3. NiFiに戻ります。Kafka Consumerからトラックイベントに引っ張ってきているはずです。そうでなければ、以前に問題があります。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/nifi_pg_data_flows-4.png)
+
+4. SAMに戻り、左上にあるSAMのロゴをクリックしてSAMのルートレベルに移動します。そのページから移動するかどうかを尋ねるメッセージが表示されたら、OKをクリックします。次に、アプリケーションの概要を提供する必要があります。アプリケーションの詳細を表示するには、appをクリックします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/overview_sam_app-4.png)
+
+5. Storm Monitorをクリックし、ストームがタプルを処理していることを確認します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/storm_process_data-4.png)
