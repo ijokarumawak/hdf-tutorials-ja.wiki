@@ -315,7 +315,7 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/overview_sam_app-4.png)
 
-5. Storm Monitorをクリックし、ストームがタプルを処理していることを確認します。
+5. Storm Monitorをクリックし、Stormがタプルを処理していることを確認します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/storm_process_data-4.png)
 
