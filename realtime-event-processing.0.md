@@ -438,3 +438,26 @@ sudo su -
 | From/To Email | hwx.se.test@gmail.com |
 | Subject       | Driver Violation      |
 | Message       | Driver ${driverName} is speeding at ${speed_AVG} mph over the last 3 minutes |
+
+### 付録D: SAMのデモの拡張機能を追加する
+SAMのデモの拡張機能には、カスタムプロセッサとUDFが付属しています。これらのコンポーネントは、“Application Resources” -> “Custom Processor”または“UDF”に追加することによって、トポロジに組み込むことができます。
+
+1. SAMのデモの拡張機能をダウンロードします。
+```sh
+git clone https://github.com/georgevetticaden/sam-custom-extensions.git
+```
+
+2. HDF 3.0 Sandboxにmavenをダウンロードします。
+```sh
+sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
+sudo sed -i s/$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
+sudo yum install -y apache-maven
+mvn --version
+```
+
+3. maven clean packageを実行して、カスタムプロセッサとUDFのためのプロジェクトコードを独自のjarファイルにパッケージ化します。
+```sh
+mvn clean package -DskipTests
+```
+
+OKを押下します。
