@@ -292,3 +292,16 @@ SAMのロゴを押下し、“My Application”ページに戻ります。
 デモが正常にデプロイされたことを示すはずです。
 
 ## Step 6: アプリケーションでData-Loaderを実行する
+1. hdfsユーザーを終了し、Data-Loaderを実行してデータを生成し、Kafka Topicに転送します。
+```sh
+exit
+cd /root/Data-Loader
+tar -zxvf routes.tar.gz
+nohup java -cp /root/Data-Loader/stream-simulator-jar-with-dependencies.jar  hortonworks.hdp.refapp.trucking.simulator.SimulationRegistrySerializerRunnerApp 20000 hortonworks.hdp.refapp.trucking.simulator.impl.domain.transport.Truck  hortonworks.hdp.refapp.trucking.simulator.impl.collectors.KafkaEventSerializedWithRegistryCollector 1 /root/Data-Loader/routes/midwest/ 10000 sandbox-hdf.hortonworks.com:6667 http://sandbox-hdf.hortonworks.com:17788/api/v1 ALL_STREAMS NONSECURE &
+```
+
+Data-Loaderを実行させることによって、Kafkaトピックにデータが保存され、NiFiとSAMがKafkaトピックからデータを取り出します。
+
+2. nohup.outファイルにデータが取り込まれていることを確認します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/data-loader-output-4.png)
