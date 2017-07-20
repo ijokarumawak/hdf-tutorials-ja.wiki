@@ -306,7 +306,7 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/data-loader-output-4.png)
 
-### 6.1 データフローとストリームプロセスを検証するデータ
+### 6.1 
 3. NiFiに戻ります。Kafka Consumerからトラックイベントに引っ張ってきているはずです。そうでなければ、以前に問題があります。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/nifi_pg_data_flows-4.png)
