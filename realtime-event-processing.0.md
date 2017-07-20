@@ -1,2 +1,65 @@
 # REAL-TIME EVENT PROCESSING IN NIFI, SAM, SCHEMA REGISTRY AND SUPERSET
 https://hortonworks.com/tutorial/real-time-event-processing-in-nifi-sam-schema-registry-and-superset/
+
+> このチュートリアルは、MacおよびLinux OSユーザー向けです。
+
+## 導入
+このチュートリアルでは、視覚的なキャンバスでStream Analytics Manager（SAM）のトポロジを構築する方法を学びます。
+
+（イケテナイ&気にくわない訳なので一旦保留）
+
+## 事前準備
+- [Downloaded HDF 3.0 Sandbox](https://jp.hortonworks.com/downloads/#sandbox)
+- [Deployed and Installed HDF 3.0 Sandbox](https://jp.hortonworks.com/tutorial/sandbox-deployment-and-install-guide/)
+
+1. ローカルマシンで、`/private/etc/hosts`に`sandbox-hdf.hortonworks.com`を追加します。
+
+```
+127.0.0.1   localhost   sandbox-hdf.hortonworks.com
+```
+
+2. SAMのデモの依存関係をローカルマシンにダウンロードします。
+
+```
+cd ~/Downloads
+wget https://github.com/hortonworks/data-tutorials/raw/master/tutorials/hdf/realtime-event-processing-in-nifi-sam-sr-superset/assets/templates.zip
+unzip templates.zip
+```
+
+このテンプレートフォルダには、NiFiフロー、SAMトポロジ、SAM custom UDF、Schema Registryのスキーマが含まれています。
+
+### SAMのデモを実行するために、HDFのセットアップをする
+1. Amberiに`http://sandbox-hdf.hortonworks.com:9080`でアクセスし、`admin / admin`でログインします。
+2. 左にあるサイドバーから“Streaming Analytics Manager (SAM)”を選択し、Summaryタブが表示されたら“Service Actions”をクリックし、“Start”ボタンをクリックして“maintenance mode”をオフにします。
+3. ホストマシンでターミナルを開き、SSHでHDF sandboxに入ります。“bootstrap-storage.sh drop-create”のコマンドは、SAMのメタデータを格納するためにmysqlのテーブルをリセットします。“bootstrap.sh pulls”コマンドは、SAM（streamline）のデフォルトコンポーネント、Notifier、UDF、roleを作成します。以下のコマンドを実行します。
+
+```
+ssh root@localhost -p 12222
+cd /usr/hdf/current/streamline
+./bootstrap/bootstrap-storage.sh drop-create
+./bootstrap/bootstrap.sh
+```
+
+4. Ambariダッシュボードの左サイドバーにあるSAM Serviceに移動します。その後、“Config” -> “Streamline Config”をクリックしてください。フィルタボックスで“registry.url”を検索し、“registry.url”フィールドに`http://sandbox-hdf.hortonworks.com:17788/api/v1`を入力します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/sam_registry_url-4.png)
+
+設定を保存し、“updated registry.url”と呼びます。SAMサービスを再起動します。
+
+5. Druid Serviceに移動し、“Config”、“Advanced”をクリックしてディレクトリを更新し、検索ボックスに**druid.indexer.logs.directory**と入力します。`/home/druid/logs`で設定を更新します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/druid_indexer_logs_directory-4.png)
+
+6. **druid.storage.storageDirectory**を検索し、`/home/druid/data`で設定を更新します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/druid_storage_storageDirectory-4.png)
+
+両方の設定が更新されたら、設定を保存し、“updated directories, so druid can write to them”を呼びます。
+
+7. 左サイドバーからHDFSを選択し、先ほどのSAMと同じようにサービスを起動します。
+8. HDFSを起動したのと同じ方法で、Storm、Ambari Metrics、Kafka、Druid、Registry、Streaming Analytics Manager（SAM）を起動します。
+
+## 概要
+- [コンセプト](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0/_edit#%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%97%E3%83%88)
+
+## コンセプト
