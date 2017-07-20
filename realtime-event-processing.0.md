@@ -60,6 +60,6 @@ cd /usr/hdf/current/streamline
 8. HDFSを起動したのと同じ方法で、Storm、Ambari Metrics、Kafka、Druid、Registry、Streaming Analytics Manager（SAM）を起動します。
 
 ## 概要
-- [コンセプト](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0/_edit#%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%97%E3%83%88)
+- [コンセプト](https://github.com/ijokarumawak/hdf-tutorials-ja/wiki/realtime-event-processing.0#%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%97%E3%83%88)
 
 ## コンセプト
