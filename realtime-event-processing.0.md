@@ -108,9 +108,85 @@ Mapboxは地図でデータの可視化を作成できるサービスで、Super
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/restart_druid-4.png)
 
 ## Step 2: Kafkaトラックトピックが作成されていることを確認する
+1. hdfsユーザに切り替え、ディレクトリを作成し、すべてのユーザに権限を与えます。これにより、SAMはすべてのディレクトリにデータを書き込むことができます。
+```sh
+su hdfs
+hdfs dfs -mkdir /apps/trucking-app
+hdfs dfs -chmod 777 /apps/trucking-app
+cd /usr/hdp/current/kafka-broker/bin/
+./kafka-topics.sh --list --zookeeper sandbox-hdf.hortonworks.com:2181
+```
 
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/list_kafka_topics-4.png)
 
 ## Step 3: Schema Registryにトラックスキーマを作成する
+Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのクイックリンク“Registry UI”でアクセスします。4つのトラックスキーマを作成します。
+
+1. 新しいスキーマを追加するためには“+”ボタンをクリックします。“Add New Schema”というウィンドウが表示されます。
+2. **表1**の情報について、新規のスキーマ（最初のスキーマ）に次の特性を追加します。
+
+**表1**: raw-truck\_events\_avroスキーマ
+
+| PROPERTY    | VALUE                                     |
+|-------------|-------------------------------------------|
+| Name        | raw-truck_events_avro                     |
+| Desc        | Raw Geo events from trucks in Kafka Topic |
+| Group       | truck-sensors-kafka                       |
+| Browse File | raw-truck_events_avro.avsc                |
+
+**ファイル参照**: 以前ダウンロードした“templates”フォルダに移動し、"Schema"フォルダ内のすべてのスキーマテンプレートを取得します。
+
+スキーマ情報のフィールドを入力してテンプレートをアップロードしたら、**Save**をクリックします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/raw_truck_events_avro-4.png)
+
+> （この部分、一旦保留）
+
+3. **表2**の情報について、**2番目の新しいスキーマ**を追加します。
+
+**表2**: raw-truck\_speed\_events\_avroスキーマ
+
+| PROPERTY    | VALUE                                       |
+|-------------|---------------------------------------------|
+| Name        | raw-truck_speed_events_avro                 |
+| Desc        | Raw Speed Events from trucks in Kafka Topic |
+| Group       | truck-sensors-kafka                         |
+| Browse File | raw-truck_speed_events_avro.avsc            |
+
+スキーマ情報のフィールドを入力してテンプレートをアップロードしたら、**Save**をクリックします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/raw-truck_speed_events_avro-4.png)
+
+4. **表3**の情報について、**3番目の新しいスキーマ**を追加します。
+
+**Table 3**: truck\_events\_avroスキーマ
+
+| PROPERTY    | VALUE                                                |
+|-------------|------------------------------------------------------|
+| Name        | truck_events_avro                                    |
+| Desc        | Schema for the kafka topic named ‘truck_events_avro’ |
+| Group       | truck-sensors-kafka                                  |
+| Browse File | truck_events_avro.avsc                               |
+
+スキーマ情報のフィールドを入力してテンプレートをアップロードしたら、**Save**をクリックします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/truck_events_avro-4.png)
+
+5. **表4**の情報について、**4番目の新しいスキーマ**を追加します。
+
+**Table 4**: truck\_speed\_events\_avroスキーマ
+
+| PROPERTY    | VALUE                                                      |
+|-------------|------------------------------------------------------------|
+| Name        | truck_speed_events_avro                                    |
+| Desc        | Schema for the kafka topic named ‘truck_speed_events_avro’ |
+| Group       | truck-sensors-kafka                                        |
+| Browse File | truck_speed_events_avro.avsc                               |
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/truck_speed_events_avro-4.png)
+
+**Save**をクリックします。
+
 ## Step 4: GeoEnrich Kafka DataにNiFiフローを導入する
 ## Step 5: Druid SuperSetのデータを前処理するためのSAMトポロジをデプロイする
 ## Step 6: アプリケーションでData-Loaderを実行する
