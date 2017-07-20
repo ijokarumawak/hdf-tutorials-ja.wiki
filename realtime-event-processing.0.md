@@ -376,4 +376,10 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 おめでとうございます！堅牢なキュー（Kafka）、データフローマネジメントエンジン（NiFi）、ストリーム処理エンジン（Storm）を使用してトラックのイベントデータを処理するSAMのデモをデプロイしました。Stream Analytics Managerを使用して複雑なデータを計算するために視覚的なデータフローを作成し、Druid SuperSetでデータを可視化する方法について学びました。
 
 ## 参考文献
+- [Stream Analytics Manager (SAM)](https://docs.hortonworks.com/HDPDocuments/HDF3/HDF-3.0.0/bk_streaming-analytics-manager-user-guide/content/ch_sam-manage.html)
+- [Druid SuperSet Visualization](https://community.hortonworks.com/articles/80412/working-with-airbnbs-superset.html)
+- [SuperSet](http://airbnb.io/superset/)
+- [Druid](http://druid.io/docs/latest/design/index.html)
+- [Schema Registry](http://docs.confluent.io/current/schema-registry/docs/index.html)
+
 ## 付録: リアルタイムイベント処理のデモについてのトラブルシューティング
