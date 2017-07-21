@@ -28,7 +28,7 @@ unzip templates.zip
 
 ### SAMのデモを実行するために、HDFのセットアップをする
 1. Amberiに`http://sandbox-hdf.hortonworks.com:9080`でアクセスし、`admin / admin`でログインします。
-2. 左にあるサイドバーから“Streaming Analytics Manager (SAM)”を選択し、Summaryタブが表示されたら“Service Actions”をクリックし、“Start”ボタンをクリックして“maintenance mode”をオフにします。
+2. 左にあるサイドバーから“Streaming Analytics Manager (SAM)”を選択し、Summaryタブが表示されたら“Service Actions”をクリックします。“Start”ボタンをクリックして“maintenance mode”をオフにします。
 3. ホストマシンでターミナルを開き、SSHでHDF sandboxに入ります。“bootstrap-storage.sh drop-create”のコマンドは、SAMのメタデータを格納するためにmysqlのテーブルをリセットします。“bootstrap.sh pulls”コマンドは、SAM（ストリームライン）のデフォルトコンポーネント、Notifier、UDF、roleを作成します。以下のコマンドを実行します。
 
 ```sh
