@@ -158,7 +158,7 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのクイッ
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/raw-truck_speed_events_avro-4.png)
 
-4. **表3**の情報について、**3番目の新しいスキーマ**を追加します。
+4. **表3**の情報をもとに、**3番目の新しいスキーマ**を追加します。
 
 **Table 3**: truck\_events\_avroスキーマ
 
@@ -173,7 +173,7 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのクイッ
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/truck_events_avro-4.png)
 
-5. **表4**の情報について、**4番目の新しいスキーマ**を追加します。
+5. **表4**の情報をもとに、**4番目の新しいスキーマ**を追加します。
 
 **Table 4**: truck\_speed\_events\_avroスキーマ
 
