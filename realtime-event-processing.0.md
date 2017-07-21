@@ -208,7 +208,7 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのクイッ
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/start_nifi_flow_pg_uc1-4.png)
 
-## Step 5: Druid SuperSetのデータを前処理するためのSAMトポロジをデプロイする
+## Step 5: Druid SuperSetのためのデータを前処理するためにSAMトポロジをデプロイする
 1. Ambari SAM Service SummaryウィンドウからStreaming Analytics Manager（SAM）の“Quick Link”を起動するか、`http://sandbox-hdf.hortonworks.com:17777/`でSAMを開きます。
 2. 左隅にあるツールの“Configuration”をクリック -> “Service Pool”リンクを選択
 
