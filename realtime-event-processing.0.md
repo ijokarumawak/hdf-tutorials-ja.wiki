@@ -121,7 +121,7 @@ cd /usr/hdp/current/kafka-broker/bin/
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/list_kafka_topics-4.png)
 
 ## Step 3: Schema Registryにトラックスキーマを作成する
-Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのQuick Linksにある“Registry UI”からアクセスします。4つのトラックスキーマを作成していきます。
+Schema Registryに`sandbox-hdf.hortonworks.com:17788`、またはAmbariのQuick Linksにある“Registry UI”からアクセスします。4つのトラックスキーマを作成していきます。
 
 1. 新しいスキーマを追加するためには“+”ボタンをクリックします。“Add New Schema”というウィンドウが表示されます。
 2. **表1**の情報をもとに、新規のスキーマ（最初のスキーマ）に次の特性を追加します。
