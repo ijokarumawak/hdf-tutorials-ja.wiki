@@ -42,7 +42,7 @@ cd /usr/hdf/current/streamline
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/sam_registry_url-4.png)
 
-設定を保存し、“updated registry.url”と呼びます。SAMサービスを再起動します。
+設定を保存し、“updated registry.url”と呼びます。SAM Serviceを再起動します。
 
 5. Druid Serviceに移動し、“Config”、“Advanced”をクリックしてディレクトリを更新し、検索ボックスに**druid.indexer.logs.directory**と入力します。`/home/druid/logs`で設定を更新します。
 
