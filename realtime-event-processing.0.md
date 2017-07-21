@@ -189,18 +189,18 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのQuick Lin
 **Save**をクリックします。
 
 ## Step 4: GeoEnrich Kafka DataにNiFiフローを導入する
-1. Ambari NiFi Service SummaryウィンドウからNiFi “Quick Link”を起動するか、`http://sandbox-hdf.hortonworks.com:19090/nifi`でNiFiを開きます。
-2.  “Operate panel”のNiFi upload templateボタンを使用して、以前ダウンロードした“templates” -> “nifi”フォルダにある`Nifi_and_Schema_Registry_Integration.xml`をアップロードします。
+1. Ambari NiFi Service Summaryウィンドウの“Quick Links”からNiFiを起動するか、`http://sandbox-hdf.hortonworks.com:19090/nifi`でNiFi UIを開きます。
+2.  “Operate panel”のNiFi upload templateボタンを使用して、先ほどダウンロードした“templates” -> “nifi”フォルダにある`Nifi_and_Schema_Registry_Integration.xml`をアップロードします。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/upload_nifi_template-4.png)
 
-3. テンプレートアイコンを“components toolbar”からキャンバスにドラッグし、アップロードしたばかりのテンプレートを追加します。
+3. Templateアイコンを“components toolbar”からキャンバスにドラッグし、アップロードしたばかりのテンプレートを追加します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/template_of_nifi_flow_use_case1-4.png)
 
 4. “Operate panel”の左隅にある歯車をクリックし、“Controller Services”タブを開きます。
 5. “HWX Schema Registry”サービスを確認します。Schema RegistryのREST API URLがHDF 3.0 Sandboxで実行されている適切なSchema Registryを指していることを確認します。`http://sandbox-hdf.hortonworks.com:17788/api/v1`であるはずです。
-6. “HWX Schema Registry”サービスが有効であることを確認します。“HWX Schema Registry”に依存する他のすべての関連するサービスが有効であることを確認します。下図のように有効になっていない場合は、**Lightning Bolt**の記号をクリックして有効にします。
+6. “HWX Schema Registry”サービスが有効であることを確認します。“HWX Schema Registry”に依存する他のすべての関連するサービスが有効であることを確認します。下図のように有効になっていない場合は、**稲妻**の記号をクリックして有効にします。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/nifi_controller_services-4.png)
 
@@ -209,7 +209,7 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのQuick Lin
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/start_nifi_flow_pg_uc1-4.png)
 
 ## Step 5: Druid SuperSetのためのデータを前処理するためにSAMトポロジをデプロイする
-1. Ambari SAM Service SummaryウィンドウからStreaming Analytics Manager（SAM）の“Quick Link”を起動するか、`http://sandbox-hdf.hortonworks.com:17777/`でSAMを開きます。
+1. Ambari SAM Service SummaryウィンドウからStreaming Analytics Manager（SAM）の“Quick Link”を起動するか、`http://sandbox-hdf.hortonworks.com:17777/`でSAM UIを開きます。
 2. 左隅にあるツールの“Configuration”をクリック -> “Service Pool”リンクを選択します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/service_pool_sam-4.png)
@@ -308,11 +308,11 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/data-loader-output-4.png)
 
 ### 6.1 データフローとストリーム処理データを確認する
-3. NiFiに戻ると、Kafka Consumerからトラックイベントに引っ張ってきているはずです。そうでなければ、それ以前に問題があります。
+3. NiFi UIに戻ると、Kafka Consumerからトラックイベントに引っ張ってきているはずです。そうでなければ、それ以前に問題があります。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/nifi_pg_data_flows-4.png)
 
-4. SAMに戻り、左上にあるSAMのロゴをクリックしてSAMのルートレベルに移動します。そのページから移動するかどうかを尋ねるメッセージが表示されたら、OKをクリックします。次に、アプリケーションの概要を提供する必要があります。アプリケーションの詳細を表示するには、appをクリックします。
+4. SAM UIに戻り、左上にあるSAMのロゴをクリックしてSAMのルートレベルに移動します。そのページから移動するかどうかを尋ねるメッセージが表示されたら、OKをクリックします。次に、アプリケーションの概要を提供する必要があります。アプリケーションの詳細を表示するには、appをクリックします。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/overview_sam_app-4.png)
 
