@@ -209,7 +209,7 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのQuick Lin
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/start_nifi_flow_pg_uc1-4.png)
 
 ## Step 5: Druid SuperSetのためのデータを前処理するためにSAMトポロジをデプロイする
-1. Ambari SAM Service SummaryウィンドウからStreaming Analytics Manager（SAM）の“Quick Link”を起動するか、`http://sandbox-hdf.hortonworks.com:17777/`でSAM UIを開きます。
+1. Ambari SAM Service Summaryウィンドウの“Quick Links”からStreaming Analytics Manager（SAM）を起動するか、`http://sandbox-hdf.hortonworks.com:17777/`でSAM UIを開きます。
 2. 左隅にあるツールの“Configuration”をクリック -> “Service Pool”リンクを選択します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/service_pool_sam-4.png)
@@ -226,7 +226,7 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのQuick Lin
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/cluster_added-4.png)
 
 5. ホーム画面に戻るために、左上にあるSAMのロゴをクリックします。
-6. ツールの“Configuration”をクリックし、“Environments”をクリックします。以下の表について、以下のプロパティ値を持つ新しい環境がを追加するために、“+”ボタンをクリックします。
+6. ツールの“Configuration”をクリックし、“Environments”をクリックします。以下の表について、以下のプロパティ値を持つ新しい環境を追加するために、“+”ボタンをクリックします。
 
 表5: Environment metadata
 
@@ -242,7 +242,7 @@ OKをクリックして環境を作成します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/environment_created_successfully-4.png)
 
-7. 左隅にある“Tool”アイコンをクリックし、次に“Application Resources”をクリックして、UDFタブを押下します。新しいUDFを追加するためには‘+’をクリックします。以下の表について、“ADD UDF”ウィンドウのフィールドに下記のプロパティ値を入力し、OKをクリックします。
+7. 左隅にある“Configuration”ボタンをクリックし、次に“Application Resources”をクリックして、UDFタブを押下します。新しいUDFを追加するためには‘+’をクリックします。以下の表について、“Add UDF”ウィンドウのフィールドに下記のプロパティ値を入力し、OKをクリックします。
 
 | PROPERTY     | VALUE                                     |
 |--------------|-------------------------------------------|
@@ -263,7 +263,7 @@ OKをクリックして環境を作成します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/round_udf_added-4.png)
 
-SAMのロゴを押下し、“My Application”ページに戻ります。
+SAMのロゴを押下し、“My Applications”ページに戻ります。
 
 8. “+”ボタンをクリックして新しいアプリケーションを追加します。“Import Application”を選択し、“sam”フォルダから“IOT-Trucking-Ref-App.json”のテンプレートを選択します。
 
