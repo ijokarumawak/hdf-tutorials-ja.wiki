@@ -210,7 +210,7 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのクイッ
 
 ## Step 5: Druid SuperSetのためのデータを前処理するためにSAMトポロジをデプロイする
 1. Ambari SAM Service SummaryウィンドウからStreaming Analytics Manager（SAM）の“Quick Link”を起動するか、`http://sandbox-hdf.hortonworks.com:17777/`でSAMを開きます。
-2. 左隅にあるツールの“Configuration”をクリック -> “Service Pool”リンクを選択
+2. 左隅にあるツールの“Configuration”をクリック -> “Service Pool”リンクを選択します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/service_pool_sam-4.png)
 
@@ -228,7 +228,7 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのクイッ
 5. ホーム画面に戻るために、左上にあるSAMのロゴをクリックします。
 6. ツールの“Configuration”をクリックし、“Environments”をクリックします。以下の表について、以下のプロパティ値を持つ新しい環境がを追加するために、“+”ボタンをクリックします。
 
-Table 5: Environment metadata
+表5: Environment metadata
 
 | PROPERTY    | VALUE                  |
 |-------------|------------------------|
@@ -265,7 +265,7 @@ OKをクリックして環境を作成します。
 
 SAMのロゴを押下し、“My Application”ページに戻ります。
 
-8. “+”ボタンをクリックして新しいアプリケーションを追加します。“Import Application”を選択します。“sam”フォルダから“IOT-Trucking-Ref-App.json”のテンプレートを選択します。
+8. “+”ボタンをクリックして新しいアプリケーションを追加します。“Import Application”を選択し、“sam”フォルダから“IOT-Trucking-Ref-App.json”のテンプレートを選択します。
 
 - Application Name: `IOT-Trucking-Demo`
 - Environment: HDF3\_Docker\_Sandbox
@@ -274,11 +274,11 @@ SAMのロゴを押下し、“My Application”ページに戻ります。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/iot-trucking-demo-4.png)
 
-9. キャンバスに表示されるSAMトポロジから、両方のKafka Sinkを確認します。それぞれをダブルクリックし、“Security Protocol”で“PLAINTEXT”が選択されていることを確認します。Kafka BrokerのURLは、`sandbox-hdf.hortonworks.com:6667`を指すはずです。
+9. キャンバスに表示されるSAMトポロジから、2つのKafka Sinkを確認します。それぞれをダブルクリックし、“Security Protocol”で“PLAINTEXT”が選択されていることを確認します。Kafka BrokerのURLは、`sandbox-hdf.hortonworks.com:6667`を指しているはずです。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/kafka_sinks_edit_broker_url-4.png)
 
-10. Druid Sinkを確認し、ZOOKEEPER CONNECT STRING URLが`sandbox-hdf.hortonworks.com:2181`に設定されていることを確認します。それ以外であったら更新をします。
+10. Druid Sinkを確認し、ZOOKEEPER CONNECT STRING URLが`sandbox-hdf.hortonworks.com:2181`に設定されていることを確認します。それ以外であったらその値を変更します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/verify_druid_url-4.png)
 
@@ -308,7 +308,7 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/data-loader-output-4.png)
 
 ### 6.1 データフローとストリーム処理データを確認する
-3. NiFiに戻ります。Kafka Consumerからトラックイベントに引っ張ってきているはずです。そうでなければ、以前に問題があります。
+3. NiFiに戻ると、Kafka Consumerからトラックイベントに引っ張ってきているはずです。そうでなければ、それ以前に問題があります。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/nifi_pg_data_flows-4.png)
 
@@ -388,7 +388,7 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 (ps -ef | grep data-loader)
 ```
 
-2. NiFiがkafkaのキューを吐かせます。NiFiフローのデータは0になります。
+2. NiFiがkafkaのキューを吐かせ、NiFiフローのデータが0になります。
 3. Ambariからすべてのサービスを停止します。
 4. HDF 3.0 Sandboxのインスタンスをシャットダウンします。
 
