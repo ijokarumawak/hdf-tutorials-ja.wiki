@@ -331,7 +331,7 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/datasource_chart_type-4.png)
 
-### CREATE A “SUNBURST” DRIVERVIOLATIONSSUNBURST VISUALIZATION
+### “サンバースト図”でDriverViolationsSunburstの可視化を作成する
 1. Data Source & Chart Typeから、“Table View”をクリックし、Chart typeを`Sunburst`に設定します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/set_table_view-4.png)
@@ -344,11 +344,9 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/TruckDriverMonitoring-4.png)
 
-### CREATE A “MAPBOX” DRIVERVIOLATIONMAP VISUALIZATION
+### “Mapbox”でDriverViolationMapの可視化を作成する
 1. “Table View”で`Mapbox`を選択します。
-
-2. Keep previous configs for **Time**.
-2. **Time**には以前の設定を保持しておきます。
+2. **Time**に、以前の設定を保持します。
 3. “Longitude”と“Latitude”を名前付き変数（経度と緯度）に変更します。
 4. “Clustering Radius”を`20`に設定します。
 5. “GroupBy”を`latitude,longitude,route`に設定します。
