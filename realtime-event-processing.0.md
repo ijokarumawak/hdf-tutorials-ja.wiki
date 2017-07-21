@@ -312,7 +312,7 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/nifi_pg_data_flows-4.png)
 
-4. SAM UIに戻り、左上にあるSAMのロゴをクリックしてSAMのルートレベルに移動します。そのページから移動するかどうかを尋ねるメッセージが表示されたら、OKをクリックします。次に、アプリケーションの概要を提供する必要があります。アプリケーションの詳細を表示するには、appをクリックします。
+4. SAM UIに戻り、左上にあるSAMのロゴをクリックしてSAMのルートレベルに移動します。現在のページから移動するかどうかを尋ねるメッセージが表示されたら、OKをクリックします。次に、アプリケーションの概要を提供する必要があります。アプリケーションの詳細を表示するには、appをクリックします。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/overview_sam_app-4.png)
 
@@ -327,7 +327,7 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/druid_datasource_appears-4.png)
 
-4. “Data Source”として`violation-events-cube-2`を選択すると、データの可視化を作成できる“Datasource & Chart Type”ページが表示されます。
+4. “Data Source”の`violation-events-cube-2`を選択すると、データの可視化を作成できる“Datasource & Chart Type”ページが表示されます。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/datasource_chart_type-4.png)
 
@@ -338,7 +338,7 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 2. “Time”から、“Time Granularity”を`one day`に設定します。“Since”を`7 days ago`に、“Until”を`now`に設定します。
 3. Hierarchyを`driverName, eventType`に設定します。
-4. 左上にある“green query button”を押下してクエリを実行し、出力を確認します。Sunburstの可視化には18.49秒かかります。
+4. 左上にある“緑のQueryボタン”を押下してクエリを実行し、出力を確認します。Sunburstの可視化には18.49秒かかります。
 
 5. Save asボタンをクリックして、Save asには`DriverViolationsSunburst`と入力し、add to new Dashboardには`TruckDriverMonitoring`を入力して、保存をします。
 
@@ -346,8 +346,8 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 ### “Mapbox”でDriverViolationMapの可視化を作成する
 1. “Table View”で`Mapbox`を選択します。
-2. **Time**に、以前の設定を保持します。
-3. “Longitude”と“Latitude”を名前付き変数（経度と緯度）に変更します。
+2. **Time**には、先ほどの設定を維持します。
+3. “Longitude”と“Latitude”を名前付き変数（longitudeとlatitude）に変更します。
 4. “Clustering Radius”を`20`に設定します。
 5. “GroupBy”を`latitude,longitude,route`に設定します。
 6. “Label”を`route`に設定します。
