@@ -38,7 +38,7 @@ cd /usr/hdf/current/streamline
 ./bootstrap/bootstrap.sh
 ```
 
-4. Ambariダッシュボードの左サイドバーにあるSAM Serviceに移動します。その後、“Config” -> “Streamline Config”をクリックしてください。フィルタボックスで“registry.url”を検索し、“registry.url”フィールドに`http://sandbox-hdf.hortonworks.com:17788/api/v1`を入力します。
+4. Ambariダッシュボードの左サイドバーにあるSAM Serviceに移動します。その後、“Config” -> “Streamline Config”をクリックします。フィルタボックスで“registry.url”を検索し、“registry.url”フィールドに`http://sandbox-hdf.hortonworks.com:17788/api/v1`を入力します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/sam_registry_url-4.png)
 
