@@ -29,7 +29,7 @@ unzip templates.zip
 ### SAMのデモを実行するために、HDFのセットアップをする
 1. Amberiに`http://sandbox-hdf.hortonworks.com:9080`でアクセスし、`admin / admin`でログインします。
 2. 左にあるサイドバーから“Streaming Analytics Manager (SAM)”を選択し、Summaryタブが表示されたら“Service Actions”をクリックします。“Start”ボタンをクリックして“maintenance mode”をオフにします。
-3. ホストマシンでターミナルを開き、SSHでHDF sandboxに入ります。“bootstrap-storage.sh drop-create”のコマンドは、SAMのメタデータを格納するためにMySQLのテーブルをリセットします。“bootstrap.sh pulls”コマンドは、SAM（ストリームライン）のデフォルトコンポーネント、Notifier、UDF、roleを作成します。以下のコマンドを実行します。
+3. ホストマシンでターミナルを開き、SSHでHDF sandboxに入ります。“bootstrap-storage.sh drop-create”のコマンドは、SAMのメタデータを格納するためにMySQLのテーブルをリセットします。“bootstrap.sh pulls”コマンドは、SAM（Streamline）のデフォルトコンポーネント、Notifier、UDF、roleを作成します。以下のコマンドを実行します。
 
 ```sh
 ssh root@localhost -p 12222
@@ -38,11 +38,11 @@ cd /usr/hdf/current/streamline
 ./bootstrap/bootstrap.sh
 ```
 
-4. Ambariダッシュボードの左サイドバーにあるSAM Serviceに移動します。その後、“Config” -> “Streamline Config”をクリックします。フィルタボックスで“registry.url”を検索し、“registry.url”フィールドに`http://sandbox-hdf.hortonworks.com:17788/api/v1`を入力します。
+4. Ambariダッシュボードの左サイドバーにあるSAM Serviceに移動します。その後、“Configs” -> “Streamline Config”をクリックします。フィルタボックスで“registry.url”を検索し、“registry.url”フィールドに`http://sandbox-hdf.hortonworks.com:17788/api/v1`を入力します。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/sam_registry_url-4.png)
 
-設定を保存し、“updated registry.url”と呼びます。SAM Serviceを再起動します。
+設定を保存し、“updated registry.url”と入力します。SAM Serviceを再起動します。
 
 5. Druid Serviceに移動し、“Config”、“Advanced”をクリックしてディレクトリを更新し、検索ボックスに**druid.indexer.logs.directory**と入力します。`/home/druid/logs`で設定を更新します。
 
@@ -98,7 +98,7 @@ Mapboxは地図でデータの可視化を作成できるサービスで、Super
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/create_new_token_druidsuperset-4.png)
 
-2. Ambari Druid Serviceから、Configs -> Advanced -> filterフィールドにて`MAPBOX_API_KEY`を検索すると、**MAPBOX_API_KEY**の属性が表示されます。 mapbox.comから取得した**MAPBOX_API_KEY**を記入してください。
+2. Ambari Druid Serviceから、Configs -> Advanced -> フィルタフィールドにて`MAPBOX_API_KEY`を検索すると、**MAPBOX_API_KEY**の属性が表示されます。 mapbox.comから取得した**MAPBOX_API_KEY**を記入してください。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/update_mapbox_api_field-4.png)
 
@@ -121,7 +121,7 @@ cd /usr/hdp/current/kafka-broker/bin/
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/list_kafka_topics-4.png)
 
 ## Step 3: Schema Registryにトラックスキーマを作成する
-Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのクイックリンク“Registry UI”でアクセスします。4つのトラックスキーマを作成します。
+Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのQuick Linksにある“Registry UI”からアクセスします。4つのトラックスキーマを作成していきます。
 
 1. 新しいスキーマを追加するためには“+”ボタンをクリックします。“Add New Schema”というウィンドウが表示されます。
 2. **表1**の情報をもとに、新規のスキーマ（最初のスキーマ）に次の特性を追加します。
