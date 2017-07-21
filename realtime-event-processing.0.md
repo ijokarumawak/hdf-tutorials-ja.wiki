@@ -10,7 +10,7 @@ https://hortonworks.com/tutorial/real-time-event-processing-in-nifi-sam-schema-r
 - [Downloaded HDF 3.0 Sandbox](https://jp.hortonworks.com/downloads/#sandbox)
 - [Deployed and Installed HDF 3.0 Sandbox](https://jp.hortonworks.com/tutorial/sandbox-deployment-and-install-guide/)
 
-1. ローカルマシンで、`/private/etc/hosts`に`sandbox-hdf.hortonworks.com`を追加します。
+1. ローカルマシンで`/private/etc/hosts`に`sandbox-hdf.hortonworks.com`を追加します。
 
 ```
 127.0.0.1   localhost   sandbox-hdf.hortonworks.com
