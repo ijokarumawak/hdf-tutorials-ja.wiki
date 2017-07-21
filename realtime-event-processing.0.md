@@ -135,7 +135,7 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのQuick Lin
 | Group       | truck-sensors-kafka                       |
 | Browse File | raw-truck_events_avro.avsc                |
 
-**ファイル参照**: 以前ダウンロードした“templates”フォルダに移動し、“Schema”フォルダ内のすべてのスキーマテンプレートを取得します。
+**ファイル参照**: 先ほどダウンロードした“templates”フォルダに移動すると、"Schema"フォルダに全てのスキーマテンプレートがあります。
 
 スキーマ情報のフィールドを入力してテンプレートをアップロードしたら、**Save**をクリックします。
 
