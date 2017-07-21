@@ -124,7 +124,7 @@ cd /usr/hdp/current/kafka-broker/bin/
 Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのクイックリンク“Registry UI”でアクセスします。4つのトラックスキーマを作成します。
 
 1. 新しいスキーマを追加するためには“+”ボタンをクリックします。“Add New Schema”というウィンドウが表示されます。
-2. **表1**の情報について、新規のスキーマ（最初のスキーマ）に次の特性を追加します。
+2. **表1**の情報をもとに、新規のスキーマ（最初のスキーマ）に次の特性を追加します。
 
 **表1**: raw-truck\_events\_avroスキーマ
 
