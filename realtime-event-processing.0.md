@@ -358,7 +358,7 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/TruckDriverMonitoring-4.png)
 
-### VISIT YOUR DASHBOARD OF SUPERSET SLICE VISUALIZATIONS
+### SuperSetスライスの可視化ダッシュボードにアクセスする
 1. Dashboardsタブをクリックすると、ダッシュボードのリストが表示されます。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/superset_dashboard_list-4.png)
@@ -367,7 +367,7 @@ Data-Loaderを実行させることによって、Kafkaトピックにデータ�
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/dashboard_slices-4.png)
 
-### TRY OUT THE OTHER SUPERSET VISUALIZATIONS (OPTIONAL)
+### 他のSuperSetの可視化を試す（任意）
 1. “TruckDriverMonitoring”のダッシュボードにて、“+”ボタンで新しいスライスを作成し、他の可視化を探索します。
 2. 新しい可視化スライスを作成します。
 
