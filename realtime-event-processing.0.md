@@ -3,7 +3,7 @@ https://hortonworks.com/tutorial/real-time-event-processing-in-nifi-sam-schema-r
 
 > このチュートリアルは、MacおよびLinux OSユーザー向けです。
 
-## 導入
+## はじめに
 このチュートリアルでは、視覚的なキャンバスでStream Analytics Manager（SAM）のトポロジを構築する方法を学びます。Schema Registryにスキーマを作成します。そして、SAMとNiFiがフローにデータを引き込むために使用します。SAMトポロジがデプロイされると、Druid上で実行されるSuperSetを使用していろいろな可視化スライスを作成する方法を学びます。
 
 ## 事前準備
