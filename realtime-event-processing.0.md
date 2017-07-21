@@ -141,7 +141,7 @@ Schema Registryに`sandbox-hdf.hortonworks.com:17788`またはAmbariのクイッ
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/raw_truck_events_avro-4.png)
 
-> （この部分、一旦保留）
+> 注釈: Groupは論理グループのようなものです。アプリケーション開発者が同じ全てのSchema Registryからスキーマを取得し、それらのプロジェクトに関連した名前でグループ化する1つの方法です。
 
 3. **表2**の情報について、**2番目の新しいスキーマ**を追加します。
 
