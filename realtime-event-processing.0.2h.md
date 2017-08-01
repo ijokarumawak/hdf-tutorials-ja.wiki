@@ -50,6 +50,17 @@ AmbariからNiFiサービスを選択し、Quick LinksのNiFi UIから、NiFiの
 - GeoCode Enrichment: Groovyスクリプトで、緯度経度を元に情報を付与(エンリッチ)します。
 - PublishKafkaRecord: Kafkaへとメッセージを送信します。CSVReaderでCSVをパースし、AvroRecordSetWriterでAvro形式にシリアライズします。
 
+## NiFiのData Provenanceを確認する
+
+GeoCode Enrichmentを右クリックし、Data provenanceを選択します。
+
+<img src="https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/realtime-processing/data-provenance.png" width="600px" />
+
+![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/realtime-processing/provenance-events.png)
+
+すると、このプロセッサを経由したFlowFileの一覧が確認できます。左端のインフォメーションアイコンをクリックすると、さらにこのプロセッサによる変更前後のデータが確認できます。右端のアイコンをクリックすると、このデータがどこからやってきてどのようなフローをたどったのか、データ来歴を確認することができます。
+
+<img src="https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/realtime-processing/data-lineage.png" width="262px" />
 
 
 ## Kafkaのトピックを確認する
