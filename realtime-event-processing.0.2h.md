@@ -19,6 +19,13 @@ $ ssh -i hwx-handson.pem centos@host
 ```
 
 ## はじめに
+
+本ハンズオンでは、以下の図に示すサンプルアプリケーションを皆さんに触っていただきます。
+
+HDP (Hortonworks Data Platform), HDF (Hortonworks DataFlow)には多数のオープンソースプロダクトが同梱されており、それらを組み合わせてデータアプリケーションを開発します。本ハンズオンを通して、それぞれのプロダクトがどのような用途に利用できるのか、理解していただけると幸いです。
+
+![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/diagrams-3000.png)
+
 ### Superset
 Supersetは、視覚的、直観的、対話的なデータ探索プラットフォームです。このプラットフォームは、可視化されたデータセットにて、友人やビジネスクライアントとダッシュボードを迅速に作成して共有する方法を提供します。様々な可視化オプションはデータを分析するために使用します。Semantic Layerは、データストアをUIに表示する方法を制御することをユーザに許可します。このモデルは安全であり、特定の機能だけが特定のユーザによってアクセスできる複雑なルールをユーザに与えます。Supersetは、Druidやマルチシステムと互換がある柔軟性を提供している他のデータストア（SQLAlchemy、Python ORMなど）と結合できます。
 
@@ -30,8 +37,6 @@ Stream Analytics Managerは、ストリーム処理開発者が従来の数行�
 
 ### Schema Registry
 Schema Registry（SR）は、RESTfulインターフェイス経由でAvroスキーマを格納および取得します。SRには、すべてのスキーマを含むバージョン履歴が保存されます。シリアライザは、スキーマを格納するKafkaクライアントに接続するために提供され、Avro形式で送信されたKafkaメッセージを取得します。
-
-![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/diagrams-3000.png)
 
 ## データローダを起動する
 
@@ -93,13 +98,14 @@ $ ./kafka-topics.sh --zookeeper localhost:2181 --list
 そこで、SAMでは、AmbariのURLを渡すと、そのクラスタの中にある各種アプリケーションのエンドポイントが一括で参照可能になる便利な機能があります。続いて、SAMを触ってみましょう。
 
 ## SAMでKafkaのトピックを確認する
-
-![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/realtime-processing/sam-kafka.png)
+SAMにアクセスするために、Ambariの左サイドバーから"Streaming Analytics Manager" -> "Quick Links" -> "SAM UI"をクリックします。をクリックし、右上の"Edit"をクリックします。"My Applications"から"+"ボタン -> "New Application"をクリックして、新しいアプリケーションを追加しましょう。任意の名前を着けて、Environmentに"HDF3_Handson"を指定して"Ok"をクリックします。
 
 左サイドバーにある"KAFKA"アイコンをキャンバスにドラッグしましょう。
 キャンバスに配置されたKAFKAアイコンをダブルクリックすると、設定画面が表示されます。SECURITY PROTOCOLを選択すると、BOOTSTRAP SERVERSにKafka brokerの接続先が自動的に設定されます。KAFKA_TOPICにも存在するトピックがリスト表示されているので、手入力する必要がありません。さらに、トピック名を選択すると、Schema Registryに登録されたスキーマが表示されるので、どのようなデータが受信できるのかすぐに分かります。
+
 Kafkaだけでなく、HDFSやDruidなど、SAMで接続するデータソースはこのように簡単に接続先の設定が可能です。
 
+![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/realtime-processing/sam-kafka.png)
 
 ## Supersetでデータを可視化する
 Supersetを使用して、可視化をしてみましょう。
