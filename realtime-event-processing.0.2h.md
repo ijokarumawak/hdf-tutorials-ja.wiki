@@ -89,7 +89,7 @@ TODO:アプリケーション作成の方法とKafkaトピック参照方法を�
 Supersetを使用して、可視化をしてみましょう。
 
 1. Supersetにアクセスするために、Ambariの左サイドバーから"Druid" -> "Quick Links" -> "Superset"をクリックします。
-2. ユーザ/パスワードにadmin/passwordを入力してログインします。
+2. ユーザ/パスワードに`admin/password`を入力してログインします。
 3. "Sources" -> "Refresh Druid Metadata"をクリックします。
 
 ![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/druid_datasource_appears-4.png)
