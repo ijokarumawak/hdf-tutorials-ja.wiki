@@ -8,3 +8,17 @@
 
 ## はじめに
 
+## データローダを起動する
+
+```sh
+# centosユーザでSSHログインし、rootユーザになります。
+$ ssh -i hwx-handson.pem centos@host
+$ sudo su - 
+
+# データローダを起動します。
+$ cd Data-Loader
+$ ./data-loader.sh
+
+# バックグラウンドで実行されログはnohup.outに出力されます。
+$ tail -f nohup.out
+```
