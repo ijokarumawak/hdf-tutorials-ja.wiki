@@ -1,5 +1,5 @@
-# REAL-TIME EVENT PROCESSING IN NIFI, SAM, SCHEMA REGISTRY AND SUPERSET
-https://hortonworks.com/tutorial/real-time-event-processing-in-nifi-sam-schema-registry-and-superset/
+# NiFi, SAM, Schema Registry, Supersetでリアルタイムプロセッシング
+原文: [REAL-TIME EVENT PROCESSING IN NIFI, SAM, SCHEMA REGISTRY AND SUPERSET](https://hortonworks.com/tutorial/real-time-event-processing-in-nifi-sam-schema-registry-and-superset/)
 
 > このチュートリアルは、MacおよびLinux OSユーザー向けです。
 
