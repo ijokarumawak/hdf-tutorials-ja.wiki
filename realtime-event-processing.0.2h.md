@@ -40,7 +40,17 @@ $ tail -f nohup.out
 
 ## NiFiのFlowを理解する
 
-TODO: GenerateFlowFileとLogAttributeを試す
+AmbariからNiFiサービスを選択し、Quick LinksのNiFi UIから、NiFiのUIを表示することができます。すでにKafkaからメッセージを取得し、データをエンリッチしてKafkaトピックへと出力するフローが用意されています。
+
+ここでは、このフローが何をやっているのか、掘り下げて見てみましょう。
+
+![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/realtime-processing/nifi-flow.png)
+
+- ConsumeKafkaRecord: Kafkaからメッセージを取得します。AvroReaderでは、取得したメッセージに埋め込まれたSchemaヘッダを利用し、Schema RegistryからSchemaを取得してメッセージをパースします。CSVRecordWriterによりCSV形式のFlowFileを出力します。後のフローではCSV形式でデータを扱えるようになります。
+- GeoCode Enrichment: Groovyスクリプトで、緯度経度を元に情報を付与(エンリッチ)します。
+- PublishKafkaRecord: Kafkaへとメッセージを送信します。CSVReaderでCSVをパースし、AvroRecordSetWriterでAvro形式にシリアライズします。
+
+
 
 ## Kafkaのトピックを確認する
 
