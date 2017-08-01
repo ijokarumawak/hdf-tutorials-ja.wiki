@@ -56,8 +56,7 @@ $ ./kafka-topics.sh --zookeeper localhost:2181 --list
 TODO:アプリケーション作成の方法とKafkaトピック参照方法を試す
 
 ## Schema RegistryでSchemaを確認する
-
-TODO: Schama RegistryのUIから確認する手順
+Schema Registryにアクセスするために、Ambariの左サイドバーから"Registry" -> "Quick Links" -> "Registry UI"をクリックします。また、各スキーマを押下することでスキーマの内容が確認できます。
 
 ## Supersetでデータを可視化する
 
