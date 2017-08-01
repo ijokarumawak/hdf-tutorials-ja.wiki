@@ -8,7 +8,7 @@
 
 ### AmbariのUIにログイン
 
-Webブラウザから、http://host:8080にアクセスします。
+Webブラウザから、`http://host:8080`にアクセスします。
 ユーザ/パスワードはadmin/adminです。
 
 ### SSHでログイン
