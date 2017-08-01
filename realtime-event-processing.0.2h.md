@@ -94,7 +94,12 @@ $ ./kafka-topics.sh --zookeeper localhost:2181 --list
 
 ## SAMでKafkaのトピックを確認する
 
-TODO:アプリケーション作成の方法とKafkaトピック参照方法を試す
+![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/realtime-processing/sam-kafka.png)
+
+左サイドバーにある"KAFKA"アイコンをキャンバスにドラッグしましょう。
+キャンバスに配置されたKAFKAアイコンをダブルクリックすると、設定画面が表示されます。SECURITY PROTOCOLを選択すると、BOOTSTRAP SERVERSにKafka brokerの接続先が自動的に設定されます。KAFKA_TOPICにも存在するトピックがリスト表示されているので、手入力する必要がありません。さらに、トピック名を選択すると、Schema Registryに登録されたスキーマが表示されるので、どのようなデータが受信できるのかすぐに分かります。
+Kafkaだけでなく、HDFSやDruidなど、SAMで接続するデータソースはこのように簡単に接続先の設定が可能です。
+
 
 ## Supersetでデータを可視化する
 Supersetを使用して、可視化をしてみましょう。
