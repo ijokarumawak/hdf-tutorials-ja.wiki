@@ -38,9 +38,15 @@ $ ./data-loader.sh
 $ tail -f nohup.out
 ```
 
+## NiFiのFlowを理解する
+
+TODO: GenerateFlowFileとLogAttributeを試す
+
 ## Kafkaのトピックを確認する
 
 ```sh
+# SSHでログインして、以下のコマンドを入力します。
+# Kafkaにあるトピックの一覧が表示されます。
 $ cd /usr/hdp/current/kafka-broker/bin
 $ ./kafka-topics.sh --zookeeper localhost:2181 --list
 ```
@@ -49,9 +55,9 @@ $ ./kafka-topics.sh --zookeeper localhost:2181 --list
 
 TODO:アプリケーション作成の方法とKafkaトピック参照方法を試す
 
-## NiFiのFlowFileを理解する
+## Schema RegistryでSchemaを確認する
 
-TODO: GenerateFlowFileとLogAttributeを試す
+TODO: Schama RegistryのUIから確認する手順
 
 ## Supersetでデータを可視化する
 
