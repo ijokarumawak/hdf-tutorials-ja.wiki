@@ -86,5 +86,49 @@ $ ./kafka-topics.sh --zookeeper localhost:2181 --list
 TODO:アプリケーション作成の方法とKafkaトピック参照方法を試す
 
 ## Supersetでデータを可視化する
+Supersetを使用して、可視化をしてみましょう。
 
-TODO: 可視化の方法を試す
+1. Supersetにアクセスするために、Ambariの左サイドバーから"Druid" -> "Quick Links" -> "Superset"をクリックします。
+2. ユーザ/パスワードにadmin/passwordを入力してログインします。
+3. "Sources" -> "Refresh Druid Metadata"をクリックします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/druid_datasource_appears-4.png)
+
+4. "Data Source"の`violation-events-cube`を選択すると、データの可視化を作成できる"Datasource & Chart Type"ページが表示されます。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/datasource_chart_type-4.png)
+
+### サンバースト図の可視化を作成する
+1. "Data Source & Chart Type"から、"Table View"をクリックし、Chart typeを`Sunburst`に設定します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/set_table_view-4.png)
+
+2. "Time"にて、"Time Granularity"を`one day`、"Since"を`7 days ago`、"Until"を`now`に設定します。
+3. "Hierarchy"を`driverName, eventType`に設定します。
+4. 左上にあるQueryボタンを押下してクエリを実行し、出力を確認します。
+5. Save asボタンをクリックして、"Slice name"には`DriverViolationsSunburst`を入力し、"dashboard name"には`TruckDriverMonitoring`を入力し、Saveボタンで保存をします。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/TruckDriverMonitoring-4.png)
+
+### Mapboxの可視化を作成する
+1. "Table View"で`Mapbox`を選択します。
+2. "Time"は、サンバースト図での設定をそのまま使用します。
+3. "Longitude"には`longitude`を、"Latitude"には`latitude`を設定します。
+4. "Clustering Radius"を`20`に設定します。
+5. "GroupBy"を`latitude, longitude, route`に設定します。
+6. "Label"を`route`に設定します。
+7. "Map Style"を`Outdoors`に設定します。
+8. "Viewport"にて、"Default longitude"を`-90.1`、"Default latitude"を`38.7`に、"Zoom"を`5.5`に設定します。
+9. Queryボタンを押下して、クエリを実行します。
+10. Save Asボタンをクリックして、"Save as"を選択して`DriverViolationMap`と入力します。その後、"Add slice to existing dashboard"を選択し、ドロップダウンから`TruckDriverMonitoring`を選び、"Save"を押下します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/TruckDriverMonitoring-4.png)
+
+### ダッシュボードにアクセスする
+1. Dashboardsタブをクリックすると、ダッシュボードのリストが表示されます。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/superset_dashboard_list-4.png)
+
+2. `TruckDriverMonitoring`のダッシュボードを選択します。
+
+![image](https://2xbbhjxc6wk3v21p62t8n4d4-wpengine.netdna-ssl.com/wp-content/uploads/2017/06/dashboard_slices-4.png)
