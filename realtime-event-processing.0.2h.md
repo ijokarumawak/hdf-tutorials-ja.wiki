@@ -22,6 +22,8 @@ $ ssh -i hwx-handson.pem centos@host
 
 TODO: 導入説明
 
+![](https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/diagrams-3000.png)
+
 ## データローダを起動する
 
 ```sh
