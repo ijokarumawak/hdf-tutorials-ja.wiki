@@ -6,15 +6,26 @@
 
 ## 接続確認
 
+### AmbariのUIにログイン
+
+Webブラウザから、http://host:8080にアクセスします。
+ユーザ/パスワードはadmin/adminです。
+
+### SSHでログイン
+
+```sh
+# centosユーザでSSHログインします。
+$ ssh -i hwx-handson.pem centos@host
+```
+
 ## はじめに
 
-## NiFiのFlowFileを理解する
+TODO: 導入説明
 
 ## データローダを起動する
 
 ```sh
 # centosユーザでSSHログインし、rootユーザになります。
-$ ssh -i hwx-handson.pem centos@host
 $ sudo su - 
 
 # データローダを起動します。
@@ -24,3 +35,22 @@ $ ./data-loader.sh
 # バックグラウンドで実行されログはnohup.outに出力されます。
 $ tail -f nohup.out
 ```
+
+## Kafkaのトピックを確認する
+
+```sh
+$ cd /usr/hdp/current/kafka-broker/bin
+$ ./kafka-topics.sh --zookeeper localhost:2181 --list
+```
+
+## SAMでKafkaのトピックを確認する
+
+TODO:アプリケーション作成の方法とKafkaトピック参照方法を試す
+
+## NiFiのFlowFileを理解する
+
+TODO: GenerateFlowFileとLogAttributeを試す
+
+## Supersetでデータを可視化する
+
+TODO: 可視化の方法を試す
