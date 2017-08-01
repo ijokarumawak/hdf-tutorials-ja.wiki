@@ -62,8 +62,15 @@ GeoCode Enrichmentを右クリックし、Data provenanceを選択します。
 
 <img src="https://raw.githubusercontent.com/ijokarumawak/hdf-tutorials-ja/master/images/realtime-processing/data-lineage.png" width="262px" />
 
+## Schema RegistryでSchemaを確認する
+
+NiFiから参照していたスキーマを確認してみましょう。
+
+Schema Registryにアクセスするために、Ambariの左サイドバーから"Registry" -> "Quick Links" -> "Registry UI"をクリックします。また、各スキーマを押下することでスキーマの内容が確認できます。
 
 ## Kafkaのトピックを確認する
+
+Kafkaのトピックを確認してみましょう。Kafkaトピックの作成などは、このようなコマンドを利用して行います。しかし、ストリーミングアプリケーションを作成している際にコマンドラインでトピックの有無やトピック名を確認するのも面倒なものですね。
 
 ```sh
 # SSHでログインして、以下のコマンドを入力します。
@@ -72,12 +79,11 @@ $ cd /usr/hdp/current/kafka-broker/bin
 $ ./kafka-topics.sh --zookeeper localhost:2181 --list
 ```
 
+そこで、SAMでは、AmbariのURLを渡すと、そのクラスタの中にある各種アプリケーションのエンドポイントが一括で参照可能になる便利な機能があります。続いて、SAMを触ってみましょう。
+
 ## SAMでKafkaのトピックを確認する
 
 TODO:アプリケーション作成の方法とKafkaトピック参照方法を試す
-
-## Schema RegistryでSchemaを確認する
-Schema Registryにアクセスするために、Ambariの左サイドバーから"Registry" -> "Quick Links" -> "Registry UI"をクリックします。また、各スキーマを押下することでスキーマの内容が確認できます。
 
 ## Supersetでデータを可視化する
 
